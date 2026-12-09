@@ -45,3 +45,11 @@ The repository is prepared for review and deployment configuration. The owner au
 - [ ] Obtain final operator/legal approval, then set `LEGAL_REVIEW_APPROVED=true` and `LAUNCH_APPROVED=true`. Rebuild and verify indexing/canonicals.
 
 The current authorization covers GitHub push and a protected testing deployment only. Keep both commercial approval flags false. Revoke the chat-exposed setup token and rotate any previously exposed private credentials before unrestricted access. Review VERCEL-ENV.md before changing sender or public access.
+
+## Testing release handoff
+
+- [x] Real database, owner administrator, owner-only mail lifecycle, shared limits and hosted administrator connectivity verified.
+- [x] Implementation pushed to main and Vercel build reached READY at https://defonde.vercel.app.
+- [ ] Explicitly approve all-deployment Vercel Authentication for this project; current canonical alias is public under its existing protection rule. Automatic approval review rejected changing the rule without that approval.
+- [ ] Verify the real hosted Turnstile challenge in a human browser.
+- [ ] Revoke the chat-exposed personal access token and rotate any other exposed private credentials before unrestricted access.

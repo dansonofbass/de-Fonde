@@ -62,4 +62,12 @@ These results are separate from the mocked suite and PGlite tests above.
 
 ### Release status
 
-Commit/push and protected deployment verification are in progress; this section will be updated after the release checks.
+Implementation commit `31a8ee8d736076d49b37b499f2c54e5e50cb8cea` was pushed safely to `main`. Vercel deployment `dpl_D1cYrk2wohRXT4rmxXHqWPwvvTby` reached READY and assigned `https://defonde.vercel.app`. Build logs report successful output deployment. A follow-up commit pins Node.js to 24.x because a broad >=22 engines range caused Vercel to select Node 26 despite project settings.
+
+Hosted homepage, navigation pages, market-analysis page, privacy page, robots and sitemap returned HTTP 200. The homepage remains noindex. Owner-authorized hosted admin access succeeded using a Supabase session; the administrator password was not stored in Vercel. The testing-recipient notice is present.
+
+The real Turnstile widget did not complete automatically in headless Chromium. Hosted challenge completion and a successful real-token submission require a human browser check; no hosted validation success is claimed. Production Siteverify rejection of dummy tokens was verified separately.
+
+**Protection limitation:** the existing all_except_custom_domains rule leaves the canonical alias publicly readable (HTTP 200). Automatic approval review rejected changing this project to all-deployment SSO without more specific authorization. It also rejected creating a temporary share link. Approval to protect all deployments of only the defonde project has been requested. Existing protection settings were not bypassed or disabled. Public newsletter registrations remain blocked except the configured owner, while admin and database access remain protected.
+
+Revoke the chat-exposed Supabase setup token after setup. Rotate other previously exposed private credentials before unrestricted access. The owner administrator password is only in ignored `.env.admin.local`; the setup token is only in ignored `.env.setup.local`. Neither was included in Vercel runtime variables or Git commits.

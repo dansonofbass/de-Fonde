@@ -2,7 +2,7 @@
 
 Target: the existing `defonde` project in `dansonofbass-projects`, serving `https://defonde.vercel.app`. Node.js 24, Next.js framework preset, `pnpm install --frozen-lockfile`, `pnpm build`.
 
-The working directory is linked through ignored `.vercel/project.json`. Deployment protection remains enabled. Neither commercial approval flag is enabled. Previously exposed credentials must be rotated before unrestricted public access; revoke the setup personal access token after integration work.
+The working directory is linked through ignored `.vercel/project.json`. Deployment-URL protection remains enabled under the existing rule, but the canonical alias is publicly readable; switching this project to all-deployment SSO awaits explicit approval. Neither commercial approval flag is enabled. Previously exposed credentials must be rotated before unrestricted public access; revoke the setup personal access token after integration work.
 
 ## Exact environment configuration
 
