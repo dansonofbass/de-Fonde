@@ -25,7 +25,8 @@ export function NewsletterForm({ enabled = false }: { enabled?: boolean }) {
     const widget = window.turnstile.render(ref.current, {
       sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
       action: "newsletter",
-      size: "compact",
+      size: "flexible",
+      theme: "light",
       callback: (t: string) => setToken(t),
       "expired-callback": () => setToken(""),
     });
@@ -97,7 +98,7 @@ export function NewsletterForm({ enabled = false }: { enabled?: boolean }) {
             src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
             onReady={() => setReady(true)}
           />
-          <div ref={ref} />
+          <div className="newsletter-turnstile" ref={ref} />
         </>
       ) : (
         <p className="form-note">

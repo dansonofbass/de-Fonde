@@ -278,6 +278,15 @@ p {
 .newsletter-form {
   min-width: 0;
 }
+.newsletter-turnstile {
+  /* Keep Cloudflare's 300px minimum intact, even inside narrow padded cards. */
+  width: max(100%, 300px);
+  margin: 12px min(0px, calc((100% - 300px) / 2)) 0;
+  min-height: 65px;
+  line-height: 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px #4230770b;
+}
 .email-field {
   display: flex;
   align-items: center;
