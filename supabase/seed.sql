@@ -1,0 +1,3 @@
+-- Deliberately draft-only. Never seed approved campaigns or testimonials.
+insert into public.partners(slug,title,description) values('fxpro','FxPro','Broker information pending approval.') on conflict(slug) do nothing;
+insert into public.services(slug,title,description) values('trading-cashbacks','Trading Cashbacks','No approved programme available.'),('competitions-rewards','Competitions & Rewards','No approved competitions available.'),('market-analysis','Market Analysis','Educational market perspectives.'),('community-of-traders','Community of Traders','A supportive space for traders.'),('trading-utilities','Trading Utilities','Tools catalogue pending approved resources.') on conflict(slug) do nothing;
