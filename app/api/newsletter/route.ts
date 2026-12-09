@@ -11,6 +11,7 @@ import {
   hashToken,
 } from "@/lib/security";
 import { sendVerification } from "@/lib/mail";
+import { newsletterAllowed } from "@/lib/newsletter-policy";
 const generic =
   "If this address is eligible, you will receive an email to confirm your subscription. Please check your inbox.";
 export async function POST(req: Request) {
@@ -21,8 +22,7 @@ export async function POST(req: Request) {
     );
   if (
     !configured ||
-    (process.env.NODE_ENV === "production" &&
-      process.env.LEGAL_REVIEW_APPROVED !== "true") ||
+    !newsletterAllowed() ||
     !process.env.RESEND_API_KEY ||
     !process.env.NEWSLETTER_FROM_EMAIL ||
     !process.env.TURNSTILE_SECRET_KEY ||
@@ -57,6 +57,8 @@ export async function POST(req: Request) {
         { message: "Please complete the security check again." },
         { status: 400 },
       );
+    if (!newsletterAllowed(input.data.email))
+      return NextResponse.json({ message: generic });
     const token = newToken(),
       unsubscribe = newToken();
     const client = db();

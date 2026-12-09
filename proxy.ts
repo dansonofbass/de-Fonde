@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { siteUrl } from "./lib/config";
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   if (
@@ -20,7 +21,7 @@ export async function proxy(request: NextRequest) {
             response.cookies.set(name, value, {
               ...options,
               httpOnly: true,
-              secure: process.env.NODE_ENV === "production",
+              secure: siteUrl.startsWith("https://"),
               sameSite: "lax",
             }),
           );

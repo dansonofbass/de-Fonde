@@ -24,7 +24,7 @@ pnpm test:e2e
 pnpm start
 ```
 
-Playwright starts the production server if needed. On Windows, you can run `pnpm start` in a separate terminal first; tests reuse that server. The browser matrix is 1440px, 768px, 375px and 320px. Screenshots and traces are in `test-results/`, with the HTML report in `playwright-report/`. PostgreSQL integration tests use PGlite and run the actual migrations after substituting Supabase's pre-existing auth schema and roles. PostgreSQL's built-in UUID generation is used; no cryptography extension is required.
+Playwright starts the production server if needed. On Windows, you can run `pnpm start` in a separate terminal first; tests reuse that server. The browser matrix is 1440px, 768px, 375px and 320px. Its isolated build runs on port 3100 with real credentials removed; the integrated local site uses port 3000. Screenshots and traces are in `test-results/`, with the HTML report in `playwright-report/`. PostgreSQL integration tests use PGlite and run the actual migrations after substituting Supabase's pre-existing auth schema and roles. PostgreSQL's built-in UUID generation is used; no cryptography extension is required.
 
 ## Repository structure
 
@@ -108,7 +108,7 @@ Editorial content uses server components and five-minute revalidation. Admin sav
 
 1. Verify the sender/domain in Resend and configure the sender and API key. Complete SPF/DKIM/DMARC and operator/legal review.
 2. Create a Turnstile widget allowing the actual site hostname. Server verification checks success, hostname and the `newsletter` action.
-3. Configure `RATE_LIMIT_SECRET` and database keys. Production subscriptions also require `LEGAL_REVIEW_APPROVED=true`. No in-memory rate-limit fallback exists.
+3. Configure `RATE_LIMIT_SECRET` and database keys. Non-commercial testing uses `NEWSLETTER_MODE=test` and a single explicit `NEWSLETTER_TEST_RECIPIENTS` allowlist. Live subscriptions require a verified sender and legal approval. No in-memory rate-limit fallback exists.
 4. Exercise the complete live flow: subscribe with unchecked explicit consent, receive confirmation, confirm, repeat safely, unsubscribe, retry the same address and confirm no silent resubscription occurs.
 
 The endpoint normalizes email and returns the same eligibility message for new, existing and suppressed addresses. It records consent policy/version/time without unnecessary PII. Addresses begin pending. Verification tokens are random 256-bit values stored only as SHA-256 hashes, expire in 24 hours, and cause only one status transition. Repeat confirmation is idempotent. Unsubscribe uses a separate random token and suppresses future mail. Confirmation requires an explicit POST, protecting against email-link scanners.
@@ -125,8 +125,14 @@ Headers include CSP, anti-framing, MIME protection, HSTS and restricted permissi
 
 ## GitHub and Vercel preparation
 
-No remote push, project linking or deployment has been performed. Source reference documents and screenshots remain local and are ignored by Git. Check `.gitignore` before making the first commit; never use `git add -f` on private source material or `.env.local`.
+The owner has authorized the protected non-commercial testing release to the existing GitHub repository and Vercel project. See QA-REPORT.md for the recorded deployment state. Source reference documents and screenshots remain local and are ignored by Git. Check `.gitignore` before making the first commit; never use `git add -f` on private source material or `.env.local`.
 
-When ready, create a private GitHub repository, review the files, commit and push manually. Import that repository into Vercel with the Next.js framework preset, Node 24, `pnpm install --frozen-lockfile` and `pnpm build`. No special platform configuration is needed. Set production and preview environment variables separately, keep previews protected, configure the canonical production domain and complete `LAUNCH-CHECKLIST.md` before enabling `LAUNCH_APPROVED`. Production HTTPS is provided by Vercel.
+The deployment target is the existing `dansonofbass/de-Fonde` repository and `defonde` Vercel project. Use the Next.js framework preset, Node 24, `pnpm install --frozen-lockfile` and `pnpm build`. No special platform configuration is needed. Set production and preview environment variables separately, keep previews protected, configure the canonical production domain and complete `LAUNCH-CHECKLIST.md` before enabling `LAUNCH_APPROVED`. Production HTTPS is provided by Vercel.
 
 The GitHub workflow does not deploy. It verifies code and uploads local browser evidence. Live provider tests, verified sender delivery, production Vercel geolocation, privileged admin operation against Supabase and legal approval remain mandatory external launch checks. See `QA-REPORT.md` for actual local results and limitations.
+
+## Integrated testing release
+
+Both commercial flags remain false and indexing stays disabled. Only the configured owner can receive test newsletter mail. The supplied new Supabase publishable and secret keys work with the installed SDK under the existing variable names; the secret remains server-only. The owner administrator password is stored only in ignored `.env.admin.local`. The management token is read only by local setup scripts from ignored `.env.setup.local`; neither belongs in Vercel. See `VERCEL-ENV.md` for exact runtime names and environment separation.
+
+The actual Supabase migrations, RLS/permissions, Auth signup configuration, admin sessions/CRUD/export/audits and owner-only newsletter lifecycle have been verified. The test ends with the owner newsletter address suppressed; it is not silently resubscribed. Setup scripts are explicit operator actions, not build hooks. `scripts/audit-secrets.mjs` checks candidate Git files against private local credentials without printing them.

@@ -1,6 +1,6 @@
 # Launch checklist
 
-The repository is prepared for review and deployment configuration. It has not been pushed, linked to a Vercel project or deployed. Do not enable `LAUNCH_APPROVED` until the blocking items below are resolved.
+The repository is prepared for review and deployment configuration. The owner authorized a protected non-commercial testing release to the existing GitHub and Vercel projects. Do not enable `LAUNCH_APPROVED` until the blocking items below are resolved.
 
 ## Blocking inputs and approvals
 
@@ -17,11 +17,11 @@ The repository is prepared for review and deployment configuration. It has not b
 
 ## Services and security
 
-- [ ] Provision Supabase, apply all migrations and optionally safe draft seed data; disable public Auth signup and bootstrap the first admin privately.
+- [x] Provisioned Supabase application schema, applied all four migrations, disabled public signup and bootstrapped the owner administrator.
 - [ ] Configure Supabase keys, `RATE_LIMIT_SECRET`, Turnstile hostname/action and verified Resend sender/domain.
-- [ ] Test live double opt-in, duplicate requests, failed delivery/retry, expiry/reuse, suppression and unsubscribe.
-- [ ] Test actual admin sign-in/out, token refresh, role revocation, drafts/publishing, CSV export, suppression and audit logging against the provisioned Supabase project.
-- [ ] Verify RLS and least privilege in the production database; never expose the service key to clients.
+- [x] Verified real owner-only delivery, double opt-in, duplicate prevention, expiry/reuse, suppression and unsubscribe. Provider failure/retry paths remain covered by mocked and PostgreSQL tests.
+- [x] Verified actual admin sign-in/out, refresh, role revocation, draft/publish workflow, CSV export, subscriber status and audit logging against Supabase.
+- [x] Verified RLS and application table/function privilege restrictions in the real database; service key remains server-only.
 - [ ] Set HTTPS `NEXT_PUBLIC_SITE_URL`, Vercel environment scopes, protected preview access and canonical custom domain.
 - [ ] Test Vercel's trusted country header and all permitted/disallowed country/entity combinations. Unknown geography fails closed; geography never substitutes for approval.
 - [ ] Verify current warnings next to every approved invitation and in the footer, with the loss-percentage sentence bold. Review at least quarterly.
@@ -44,4 +44,4 @@ The repository is prepared for review and deployment configuration. It has not b
 - [ ] Review the Git diff and ensure private `docs/`, `design/`, environment files and credentials remain excluded.
 - [ ] Obtain final operator/legal approval, then set `LEGAL_REVIEW_APPROVED=true` and `LAUNCH_APPROVED=true`. Rebuild and verify indexing/canonicals.
 
-Deployment and GitHub pushes require a separate, explicit release action by the owner. This implementation does not perform either.
+The current authorization covers GitHub push and a protected testing deployment only. Keep both commercial approval flags false. Revoke the chat-exposed setup token and rotate any previously exposed private credentials before unrestricted access. Review VERCEL-ENV.md before changing sender or public access.

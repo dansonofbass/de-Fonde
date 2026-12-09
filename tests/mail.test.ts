@@ -1,6 +1,13 @@
-import { afterEach, describe, it, expect, vi } from "vitest";
+import { beforeEach, afterEach, describe, it, expect, vi } from "vitest";
 import { sendVerification } from "../lib/mail";
-afterEach(() => vi.unstubAllGlobals());
+beforeEach(() => {
+  vi.stubEnv("NEWSLETTER_MODE", "test");
+  vi.stubEnv("NEWSLETTER_TEST_RECIPIENTS", "reader@example.com");
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
 describe("transactional mail", () => {
   it("keeps tokens out of request URLs and uses per-token idempotency", async () => {
     const fetch = vi

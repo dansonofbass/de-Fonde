@@ -31,6 +31,8 @@ const request = (data: unknown, origin = "http://localhost:3000") =>
   });
 const valid = { email: "HELLO@example.com", consent: true, token: "challenge" };
 beforeEach(() => {
+  vi.stubEnv("NEWSLETTER_MODE", "test");
+  vi.stubEnv("NEWSLETTER_TEST_RECIPIENTS", "hello@example.com");
   vi.clearAllMocks();
   for (const name of [
     "RESEND_API_KEY",
@@ -95,10 +97,17 @@ describe("subscription HTTP boundary", () => {
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
   it("blocks production subscriptions before legal review", async () => {
+    vi.stubEnv("NEWSLETTER_MODE", "live");
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("LEGAL_REVIEW_APPROVED", "false");
     expect((await POST(request(valid))).status).toBe(503);
     expect(mocks.send).not.toHaveBeenCalled();
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("never stores or emails an address outside the test allowlist", async () => {
+    const r = await POST(request({ ...valid, email: "outside@example.com" }));
+    expect(r.status).toBe(200);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.send).not.toHaveBeenCalled();
   });
 });

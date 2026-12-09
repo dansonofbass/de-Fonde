@@ -147,6 +147,7 @@ export default async function Admin({
       <nav className="admin-tabs" aria-label="Admin sections">
         {tabs.map((t) => (
           <Link
+            prefetch={false}
             key={t}
             href={`/admin?tab=${t}`}
             aria-current={tab === t ? "page" : undefined}
@@ -154,7 +155,9 @@ export default async function Admin({
             {t.replaceAll("_", " ")}
           </Link>
         ))}
-        <Link href="/admin/preview">Private design preview</Link>
+        <Link prefetch={false} href="/admin/preview">
+          Private design preview
+        </Link>
       </nav>
       {params.message && (
         <p className="admin-alert" role="status">
@@ -333,7 +336,10 @@ export default async function Admin({
                         <td>{String(r.slug)}</td>
                         <td>{String(r.status)}</td>
                         <td>
-                          <Link href={`/admin?tab=${tab}&edit=${r.id}`}>
+                          <Link
+                            prefetch={false}
+                            href={`/admin?tab=${tab}&edit=${r.id}`}
+                          >
                             Edit
                           </Link>
                         </td>

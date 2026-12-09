@@ -9,3 +9,9 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 .vercel/
+*.env
+*.env.*
+!.env.example
+defonde-vercel.env
+credentials/
+.next-e2e/

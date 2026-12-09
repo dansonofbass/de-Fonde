@@ -1,0 +1,11 @@
+.git
+.env*
+*.env
+*.env.*
+.tools
+docs
+design
+test-results
+playwright-report
+.next-e2e
+credentials

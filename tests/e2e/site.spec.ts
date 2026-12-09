@@ -37,7 +37,7 @@ test("all public routes render without overflow or broken actions", async ({
       .getAttribute("href");
     expect(canonical).not.toBeNull();
     expect(new URL(canonical!).href).toBe(
-      new URL(route, "http://localhost:3000").href,
+      new URL(route, "http://localhost:3100").href,
     );
     await expect(page.locator("h1")).toHaveCount(1);
     expect(
@@ -96,7 +96,7 @@ test("missing configuration fails closed", async ({ page, request }) => {
   expect(
     (
       await request.post("/admin/export", {
-        headers: { origin: "http://localhost:3000" },
+        headers: { origin: "http://localhost:3100" },
       })
     ).status(),
   ).toBe(403);
@@ -111,7 +111,7 @@ test("missing configuration fails closed", async ({ page, request }) => {
   expect(
     (
       await request.post("/api/newsletter", {
-        headers: { origin: "http://localhost:3000" },
+        headers: { origin: "http://localhost:3100" },
         data: { email: "test@example.com", consent: true, token: "x" },
       })
     ).status(),

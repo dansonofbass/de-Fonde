@@ -8,7 +8,7 @@ Verified locally on 9 December 2026. The production build was served with `next 
 | --------------------------------------------------- | -------------------------------------------------------------------------- |
 | TypeScript, including generated Next.js route types | Passed                                                                     |
 | ESLint                                              | Passed, no warnings                                                        |
-| Vitest                                              | 51 tests across 8 files passed                                             |
+| Vitest                                              | 65 tests across 10 files passed                                            |
 | Production build                                    | Passed; public routes generated and admin/API/token routes server-rendered |
 | Playwright                                          | 24 tests passed across 320px, 375px, 768px and 1440px                      |
 | Accessibility checks                                | No WCAG A/AA violations in the tested homepage at all four viewports       |
@@ -18,7 +18,7 @@ The browser suite visits all 14 public routes in each viewport, checks headings,
 
 PostgreSQL tests execute the real SQL migrations in PGlite with a stand-in for Supabase's existing Auth schema and roles. They verify duplicate prevention, consent records, token expiry/reuse, suppression, safe delivery retries, durable rate-limit windows, public privilege denial and audited admin changes. HTTP tests use mocked provider boundaries; they are not evidence of live email delivery or an operational Supabase project.
 
-## Lighthouse measurements
+## Pre-integration Lighthouse baseline
 
 Lighthouse 13.7.0, local production server, headless Chromium 159. Mobile uses Lighthouse's default simulated mobile throttling; desktop uses its desktop preset. No browser tests or builds ran concurrently with these measurements.
 
@@ -38,12 +38,28 @@ The supplied composite reference and embedded Word design/sitemap images were in
 
 Full-page desktop, tablet, mobile and compact screenshots are saved under `test-results/screenshots/`. Representative homepage, partner and service screenshots were visually inspected for hierarchy, clipping, overlap and spacing. The tablet illustration caption was repositioned after that review. The screenshot targets never become website backgrounds. Mock reviews and unapproved offer copy are not public.
 
-## External checks still required
+## Remaining external checks and release limits
 
-- Live Supabase Auth sign-in/out and refresh, role revocation, admin CRUD/publication, CSV download and production RLS.
-- Real Turnstile hostname/action validation, managed-widget rendering and real Resend sender delivery, retries and suppression.
-- Vercel country-header behavior, actual approved broker destinations/entities and current jurisdiction warnings.
-- Approved brand artwork, operator details, legal review, campaign approvals and genuine testimonial permission.
-- Production-domain Lighthouse, indexing and canonical checks, plus Safari/Firefox and real-device verification. Local Chromium emulation does not establish those results.
+- Protected hosted routes, production Turnstile widget and deployment logs are checked as part of the release below.
+- Approved artwork, operator/legal review, commercial approvals and genuine review permissions remain unresolved; both commercial flags stay false.
+- Production-domain Lighthouse after launch approval, Safari/Firefox and real devices remain future checks. Current browser automation uses Chromium.
+- The setup personal access token was exposed in chat. Revoke it after setup; rotate any other previously exposed private credentials before unrestricted access.
 
-The repository has a local `main` branch, no commits or remote, and no push or deployment. Private source documents, environment files, dependencies, local tooling and test artifacts are ignored by Git. See `LAUNCH-CHECKLIST.md` before release.
+The local repository already contained the owner?s initial commit and a matching GitHub remote. Testing-release commit, push and deployment results are recorded below. Private source documents, environment files, dependencies, local tooling and test artifacts are ignored by Git. See `LAUNCH-CHECKLIST.md` before release.
+
+## Real infrastructure verification ? testing release
+
+These results are separate from the mocked suite and PGlite tests above.
+
+- Real Supabase: four migrations applied without resets. Verified 14 RLS-enabled application tables, 36 indexes and 38 constraints. Public table privileges are denied. All nine privileged functions deny anon/authenticated execution and allow the service role.
+- Auth: public and anonymous signup disabled; owner administrator created with a privately generated 24-character password. Real login, user verification, refresh, logout and revoked-role denial passed.
+- CMS: uniquely named disposable fixtures exercised draft create/update/delete, publication/unpublication, authenticated CSV export and audit logging. Existing business records were preserved; temporary fixtures were cleaned up.
+- Resend: the real API accepted the connectivity test with HTTP 200, and the message was verified in the owner?s Gmail inbox. Its send-scoped API key cannot read delivery metadata (HTTP 401); no webhook delivery status is invented.
+- Real application mail: the owner-only confirmation email reached the owner?s inbox. Pending status, duplicate prevention, expiry rejection, explicit POST confirmation, idempotent reuse, unsubscribe and permanent suppression all passed. The final owner subscription status is unsubscribed.
+- Subscriber management: authenticated search/status display and owner-containing CSV export passed.
+- Cloudflare: official local pass/reject/spent-token responses verified against Siteverify; real production credentials rejected dummy tokens. Local application invalid-token rejection and HTTP 429 were verified. Shared PostgreSQL rate limits and expiry reset passed. Hosted real-widget checks are recorded with deployment verification below.
+- No unlisted recipient was stored or emailed. Commercial approval flags remain false.
+
+### Release status
+
+Commit/push and protected deployment verification are in progress; this section will be updated after the release checks.

@@ -1,11 +1,13 @@
 import "server-only";
 import { siteUrl } from "./config";
+import { newsletterAllowed } from "./newsletter-policy";
 export async function sendVerification(
   email: string,
   token: string,
   unsubscribe: string,
   id: string,
 ) {
+  if (!newsletterAllowed(email)) throw new Error("Recipient is not permitted");
   const verify = `${siteUrl}/newsletter/verify#token=${token}`;
   const leave = `${siteUrl}/newsletter/unsubscribe#token=${unsubscribe}`;
   const response = await fetch("https://api.resend.com/emails", {
@@ -24,4 +26,6 @@ export async function sendVerification(
     signal: AbortSignal.timeout(10000),
   });
   if (!response.ok) throw new Error("Email delivery unavailable");
+  const result = await response.json();
+  return { id: typeof result.id === "string" ? result.id : null };
 }

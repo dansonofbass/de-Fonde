@@ -2,7 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-import { configured } from "./config";
+import { configured, siteUrl } from "./config";
 export function db() {
   if (!configured) throw new Error("Database unavailable");
   return createClient(
@@ -30,7 +30,7 @@ export async function authClient() {
               jar.set(name, value, {
                 ...options,
                 httpOnly: true,
-                secure: process.env.NODE_ENV === "production",
+                secure: siteUrl.startsWith("https://"),
                 sameSite: "lax",
               }),
             );

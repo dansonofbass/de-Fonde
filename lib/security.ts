@@ -28,6 +28,7 @@ export function validToken(token: unknown): token is string {
   return typeof token === "string" && /^[a-f0-9]{64}$/.test(token);
 }
 export async function verifyBot(token: string) {
+  if (!token || token.length > 2048) return false;
   const response = await fetch(
     "https://challenges.cloudflare.com/turnstile/v0/siteverify",
     {
@@ -40,9 +41,38 @@ export async function verifyBot(token: string) {
     },
   );
   const data = await response.json();
+  const local =
+    ["localhost", "127.0.0.1"].includes(new URL(siteUrl).hostname) &&
+    process.env.VERCEL !== "1";
+  const dummy =
+    local &&
+    process.env.TURNSTILE_MODE === "test" &&
+    [
+      "1x0000000000000000000000000000000AA",
+      "2x0000000000000000000000000000000AA",
+      "3x0000000000000000000000000000000AA",
+    ].includes(process.env.TURNSTILE_SECRET_KEY || "") &&
+    [
+      "1x00000000000000000000AA",
+      "1x00000000000000000000BB",
+      "2x00000000000000000000AB",
+      "2x00000000000000000000BB",
+      "3x00000000000000000000FF",
+    ].includes(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "");
+  if (dummy)
+    return (
+      token === "XXXX.DUMMY.TOKEN.XXXX" &&
+      response.ok &&
+      data.success === true &&
+      data.hostname === "example.com"
+    );
+  const age = Date.now() - Date.parse(data.challenge_ts || "");
   return (
     response.ok &&
     data.success === true &&
+    Number.isFinite(age) &&
+    age >= -30000 &&
+    age <= 300000 &&
     data.action === "newsletter" &&
     data.hostname === new URL(siteUrl).hostname
   );

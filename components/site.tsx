@@ -20,6 +20,7 @@ import { discord, configured } from "@/lib/config";
 import { services } from "@/content/site";
 import { published } from "@/lib/content";
 import { safeHttps } from "@/lib/config";
+import { newsletterAllowed, newsletterMode } from "@/lib/newsletter-policy";
 export const icons = {
   coins: Coins,
   trophy: Trophy,
@@ -154,8 +155,7 @@ export function SectionHeading({
 export function Newsletter({ banner = false }: { banner?: boolean }) {
   const enabled =
     configured &&
-    (process.env.NODE_ENV !== "production" ||
-      process.env.LEGAL_REVIEW_APPROVED === "true") &&
+    newsletterAllowed() &&
     Boolean(
       process.env.RESEND_API_KEY &&
       process.env.RATE_LIMIT_SECRET &&
@@ -175,6 +175,12 @@ export function Newsletter({ banner = false }: { banner?: boolean }) {
         </p>
       </div>
       <NewsletterForm enabled={enabled} />
+      {enabled && newsletterMode() === "test" && (
+        <p className="form-note">
+          Testing release: only pre-approved test addresses are accepted. Public
+          subscriptions are closed.
+        </p>
+      )}
     </section>
   );
 }
