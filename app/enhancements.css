@@ -1,0 +1,390 @@
+/* Targeted public-site enhancements. Original artwork and layout are retained. */
+:root {
+  --motion-ease: cubic-bezier(0.22, 0.68, 0.3, 1);
+  --on-dark: #f6f5f2;
+  --on-dark-muted: #c0c7d1;
+}
+.home-hero {
+  background: linear-gradient(115deg, var(--navy) 55%, #142f4f);
+}
+.services-section {
+  background: var(--navy);
+  color: var(--on-dark);
+  padding-block: 56px;
+}
+.services-section .eyebrow,
+.services-section .section-heading p {
+  color: var(--on-dark-muted);
+}
+.services-section .service-card {
+  background: #122a48;
+  border-color: #34465f;
+  color: var(--on-dark);
+  box-shadow: 0 8px 20px #00000008;
+}
+.services-section .service-card p,
+.services-section .card-number,
+.services-section .card-arrow {
+  color: var(--on-dark-muted);
+}
+.services-section .service-card:hover,
+.services-section .service-card:focus-visible {
+  background: #193452;
+  border-color: #a8bdd4;
+}
+.testimonials-section {
+  background: var(--off-white);
+  padding-block: 48px;
+}
+.testimonials-section .information-card {
+  background: white;
+}
+.newsletter-banner,
+.newsletter-panel {
+  background: linear-gradient(110deg, var(--navy) 45%, #173957);
+  margin-top: 36px;
+  border-top: 1px solid #3f6ea566;
+}
+.page-hero {
+  background: linear-gradient(110deg, var(--navy), #16324f);
+  color: var(--on-dark);
+  border-color: var(--navy);
+}
+.page-hero .eyebrow,
+.page-hero .hero-description {
+  color: var(--on-dark-muted);
+}
+footer {
+  background: var(--charcoal);
+  color: var(--on-dark);
+  border-color: #34404e;
+}
+footer .motto,
+footer .footer-links,
+footer .disclosure,
+footer .footer-bottom,
+footer .unavailable,
+footer .consent-controls button,
+footer .risk-note {
+  color: var(--on-dark-muted);
+}
+footer .outline {
+  background: transparent;
+  border-color: #65758b;
+  color: var(--on-dark);
+}
+footer .outline:hover {
+  background: #293849;
+}
+footer a:focus-visible,
+footer button:focus-visible,
+.home-hero a:focus-visible,
+.services-section a:focus-visible {
+  outline-color: var(--silver);
+}
+.service-card,
+.partner-index-card,
+.information-card,
+.info-panels > article {
+  transition:
+    transform 260ms var(--motion-ease),
+    box-shadow 260ms ease,
+    border-color 260ms ease,
+    background 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .partner-index-card:hover,
+  .information-card:hover,
+  .info-panels > article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #0b1d3a10;
+    border-color: var(--steel);
+  }
+}
+.service-card:focus-visible,
+.partner-index-card:focus-within,
+.information-card:focus-within,
+.info-panels > article:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px #0b1d3a10;
+}
+.button {
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 180ms var(--motion-ease);
+}
+.button:not(:disabled):hover {
+  box-shadow: 0 4px 12px #0b1d3a12;
+}
+.button:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.button svg:last-child,
+.card-arrow svg,
+.external-arrow {
+  transition: transform 240ms var(--motion-ease);
+}
+.button:hover svg:last-child,
+.button:focus-visible svg:last-child,
+.service-card:hover .card-arrow svg,
+.service-card:focus-visible .card-arrow svg {
+  transform: translateX(3px);
+}
+.telegram-link:hover .external-arrow,
+.telegram-link:focus-visible .external-arrow {
+  transform: translate(2px, -2px);
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  bottom: -12px;
+  left: 0;
+  right: 0;
+  background: var(--navy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--motion-ease);
+}
+.nav a[aria-current="page"]::after,
+.nav a:hover::after,
+.nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+.telegram-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.telegram-link img {
+  flex-shrink: 0;
+}
+.telegram-link:not(.button) {
+  text-decoration: none;
+}
+.telegram-link:not(.button):hover span:first-of-type {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero-channel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  margin-top: 20px;
+  color: var(--on-dark-muted);
+  font-size: 11px;
+}
+.hero-channel > .telegram-link {
+  color: var(--on-dark);
+}
+.community-channel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.community-channel p {
+  margin: 0;
+  font-size: 14px;
+}
+.community-telegram {
+  margin-top: 14px;
+}
+.mobile-telegram {
+  display: none;
+}
+.artwork {
+  --chart-x: 0px;
+  --chart-y: 0px;
+}
+.chart-canvas {
+  transform: translate(var(--chart-x), var(--chart-y));
+  transition: transform 800ms var(--motion-ease);
+  overflow: visible;
+}
+.chart-line {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.artwork[data-enhanced] .chart-line {
+  stroke-dasharray: 1;
+  animation: chart-draw 3s var(--motion-ease) both;
+}
+.chart-bars rect {
+  animation: chart-breathe 14s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.chart-grid path:nth-child(3n) {
+  animation: grid-breathe 18s ease-in-out infinite;
+}
+.chart-grid path:nth-child(3n + 1) {
+  animation: grid-breathe 18s -9s ease-in-out infinite;
+}
+.chart-traveller {
+  offset-path: path(
+    "M25 275L76 253L127 266L180 208L228 229L280 173L324 196L378 137L420 155L489 84"
+  );
+  animation: chart-travel 26s linear infinite;
+  opacity: 0;
+}
+.chart-traveller-secondary {
+  animation-delay: -13s;
+}
+.chart-highlight,
+.chart-crosshair {
+  opacity: 0;
+  transition:
+    opacity 500ms ease,
+    transform 320ms var(--motion-ease);
+  pointer-events: none;
+}
+.artwork[data-interacting="true"] .chart-highlight,
+.artwork[data-interacting="true"] .chart-crosshair {
+  opacity: 1;
+}
+.artwork[data-running="false"] svg * {
+  animation-play-state: paused !important;
+}
+.artwork:not([data-enhanced]) .chart-traveller {
+  display: none;
+}
+@keyframes chart-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes chart-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-2px);
+  }
+}
+@keyframes grid-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes chart-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .mobile-telegram {
+    display: block;
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .nav {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition:
+      opacity 200ms ease,
+      transform 200ms var(--motion-ease),
+      display 200ms allow-discrete;
+  }
+  .nav.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav a::after {
+    bottom: 2px;
+    right: auto;
+    width: 35px;
+  }
+  @starting-style {
+    .nav.open {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+@media (max-width: 600px) {
+  .services-section {
+    padding-block: 34px;
+  }
+  .testimonials-section {
+    padding-block: 34px;
+  }
+  .hero-channel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 18px;
+  }
+  .community-channel {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chart-traveller-secondary {
+    display: none;
+  }
+  .chart-grid path {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-canvas,
+  .service-card,
+  .partner-index-card,
+  .information-card,
+  .info-panels > article,
+  .button,
+  .button svg,
+  .card-arrow svg,
+  .external-arrow,
+  .nav {
+    transform: none !important;
+    transition: none !important;
+  }
+  .artwork svg * {
+    animation: none !important;
+  }
+  .artwork .chart-line {
+    stroke-dashoffset: 0 !important;
+  }
+  .chart-traveller,
+  .chart-highlight,
+  .chart-crosshair {
+    opacity: 0 !important;
+  }
+}

@@ -185,11 +185,12 @@ export default async function Page({
             <aside className="navy-card identity-card">
               <p className="eyebrow">Our identity</p>
               <Image
-                src="/images/brand/07_dark_background_logo.png"
+                src="/images/brand/glasslogo.png"
                 alt="de Føndes — Beyond Trading."
-                width={602}
-                height={161}
-                sizes="(max-width: 768px) 85vw, 450px"
+                width={606}
+                height={198}
+                sizes="(max-width: 900px) 85vw, 500px"
+                unoptimized
               />
               <p>Independent. Connected. Built for traders.</p>
             </aside>

@@ -1,5 +1,5 @@
 import { approvedReferral, requestCountry } from "@/lib/referrals";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ReferralLink } from "./referral-link";
 import Image from "next/image";
 import { publishedCurrent } from "@/lib/content";
@@ -46,7 +46,7 @@ export async function Promotion({ slug }: { slug: string }) {
   return (
     <section className="promotion">
       <ReferralLink href={ref.url} slug={slug}>
-        Visit {ref.partner.title} <ArrowRight size={17} />
+        Visit {ref.partner.title} <ArrowUpRight size={17} />
       </ReferralLink>
       <p className="disclosure">
         We may earn a commission from this referral at no extra cost to you.

@@ -1,0 +1,316 @@
+/* Targeted partner layouts; original logo/video artwork stays undistorted. */
+.identity-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  justify-items: center;
+  gap: 20px;
+  min-height: 320px;
+  text-align: center;
+}
+.identity-card img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0;
+  align-self: center;
+}
+.identity-card > p,
+.identity-card > p:last-child {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .identity-card {
+    min-height: 250px;
+    gap: 18px;
+  }
+}
+.home-partner-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 36px max(5%, calc((100% - var(--container)) / 2));
+  border-bottom: 1px solid var(--border);
+  background: white;
+}
+.home-partner-copy {
+  min-width: 0;
+}
+.home-partner-copy > .eyebrow {
+  margin-bottom: 0;
+}
+.home-partner-copy > img {
+  width: 136px;
+  height: 106px;
+  object-fit: contain;
+}
+.home-partner-copy h2 {
+  font-size: 26px;
+  max-width: 480px;
+  margin-bottom: 12px;
+}
+.home-partner-copy > p:not(.eyebrow) {
+  font-size: 13px;
+  max-width: 520px;
+  margin-bottom: 16px;
+}
+.home-partner-copy > .disclosure {
+  font-size: 10px !important;
+  margin: 16px 0 0 !important;
+}
+.partner-video {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  align-self: center;
+}
+.partner-video-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #101a22;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.partner-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  aspect-ratio: 16/9;
+}
+.partner-video figcaption {
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 9px;
+}
+.video-toggle {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #0b1d3aed;
+  color: white;
+  border: 1px solid #c0c7d180;
+  border-radius: 4px;
+  padding: 7px 11px;
+  min-height: 36px;
+  font-size: 11px;
+  transition: background 200ms;
+}
+.video-toggle:hover {
+  background: var(--navy);
+}
+.video-toggle:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.page-hero:has(.hero-aside) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+.partner-hero-logo {
+  width: 236px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.partner-hero-logo img {
+  object-fit: contain;
+  width: 180px;
+  height: 160px;
+}
+.partner-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.partner-main-grid .detail-panel {
+  padding: 30px;
+}
+.partner-main-grid .detail-panel > h2 {
+  margin-top: 0;
+}
+.partner-main-grid .detail-panel > p {
+  font-size: 14px;
+}
+.partner-main-grid .promotion .risk-note {
+  font-size: 12px;
+}
+.partner-information {
+  margin-top: 28px;
+}
+.partner-information-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.partner-information p {
+  font-size: 13px;
+}
+.partner-information a {
+  font-size: 12px;
+  color: var(--steel);
+}
+.partner-index-card {
+  max-width: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 30px;
+}
+.partner-index-card > div > img {
+  object-fit: contain;
+  width: 136px;
+  height: 110px;
+}
+.partner-index-card h2 {
+  font-size: 30px;
+}
+.partner-index-card > div > p {
+  font-size: 14px;
+}
+.footer-communications {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-communications a,
+.footer-communications .communication-unconfigured {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  min-height: 44px;
+}
+.footer-communications svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+.footer-communications small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--silver);
+}
+.footer-communications .external-arrow {
+  display: none;
+}
+.footer-communications a {
+  transition: color 200ms;
+}
+.footer-communications a:hover,
+.footer-communications a:focus-visible {
+  color: var(--off-white);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 1024px) {
+  .home-hero {
+    grid-template-columns: 1.08fr 1.12fr;
+    gap: 48px;
+    min-height: calc(100svh - var(--site-header-offset, 96px));
+    padding-block: 40px;
+  }
+  .home-hero h1 {
+    font-size: clamp(42px, 4.3vw, 60px);
+  }
+  .home-hero .artwork {
+    width: 100%;
+    max-width: none;
+  }
+  .home-partner-section {
+    min-height: 400px;
+    min-height: clamp(400px, 50svh, 600px);
+  }
+}
+@media (min-width: 1024px) and (max-height: 650px) {
+  .home-hero {
+    padding-block: 28px;
+  }
+  .home-hero h1 {
+    font-size: 42px;
+  }
+  .home-hero .hero-description {
+    font-size: 14px;
+  }
+  .home-hero .artwork {
+    max-height: 310px;
+  }
+  .home-hero .artwork svg {
+    max-height: 310px;
+  }
+}
+@media (max-width: 1023px) {
+  .home-partner-section {
+    gap: 26px;
+    padding-block: 32px;
+  }
+  .partner-main-grid {
+    gap: 22px;
+  }
+  .footer-communications {
+    margin: 0;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+}
+@media (max-width: 767px) {
+  .home-partner-section,
+  .partner-main-grid,
+  .partner-index-card {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .home-partner-copy h2 {
+    font-size: 25px;
+  }
+  .home-partner-copy > img {
+    height: 100px;
+  }
+  .page-hero:has(.hero-aside) {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .partner-hero-logo {
+    width: 185px;
+    height: 128px;
+  }
+  .partner-hero-logo img {
+    width: 146px;
+    height: 120px;
+  }
+  .partner-information-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .partner-main-grid .detail-panel,
+  .partner-index-card {
+    padding: 24px 20px;
+  }
+  .footer-communications {
+    gap: 12px 22px;
+  }
+  .video-toggle {
+    bottom: 8px;
+    right: 8px;
+  }
+}

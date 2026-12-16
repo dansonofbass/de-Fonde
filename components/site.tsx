@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FooterCommunications } from "./footer-communications";
 import { servicePaths } from "@/content/redesign";
 import Link from "next/link";
 import { FooterWarnings } from "./promotion";
@@ -29,16 +30,19 @@ export const icons = {
   users: Users,
   layers: Layers,
 };
-export function Logo() {
+export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <Link className="logo" href="/" aria-label="de Føndes home">
       <Image
-        src="/images/brand/06_light_background_logo.png"
+        src={
+          dark ? "/images/brand/footerlogo.png" : "/images/brand/headerlogo.png"
+        }
         alt="de Føndes — Beyond Trading."
-        width={608}
+        width={dark ? 602 : 608}
         height={161}
         sizes="(max-width: 600px) 170px, 240px"
-        preload
+        preload={!dark}
+        unoptimized
       />
     </Link>
   );
@@ -88,11 +92,13 @@ export function Hero({
   description,
   home = false,
   eyebrow,
+  aside,
 }: {
   title: string;
   description: string;
   home?: boolean;
   eyebrow?: string;
+  aside?: React.ReactNode;
 }) {
   return (
     <section className={home ? "hero home-hero" : "hero page-hero"}>
@@ -101,18 +107,21 @@ export function Hero({
         <h1>{title}</h1>
         <p className="hero-description">{description}</p>
         {home && (
-          <div className="hero-actions">
-            <Button asChild>
-              <Link href="#services">
-                Explore our benefits
-                <ArrowRight size={18} />
-              </Link>
-            </Button>
-            <CommunityLink>Join the community</CommunityLink>
-          </div>
+          <>
+            <div className="hero-actions">
+              <Button asChild>
+                <Link href="#services">
+                  Explore our benefits
+                  <ArrowRight size={18} />
+                </Link>
+              </Button>
+              <CommunityLink>Join the community</CommunityLink>
+            </div>
+          </>
         )}
       </div>
       {home && <Artwork />}
+      {aside && <div className="hero-aside">{aside}</div>}
     </section>
   );
 }
@@ -198,26 +207,22 @@ export async function Footer() {
   const socials = settings.filter(
     (s) =>
       s.slug.startsWith("social-") &&
+      !["social-telegram", "social-discord", "social-phone"].includes(s.slug) &&
       safeHttps(typeof s.data.url === "string" ? s.data.url : undefined),
   );
   return (
     <footer>
       <div className="footer-top">
-        <Logo />
-        <span className="motto">Beyond Trading.</span>
-        <div className="footer-support">
-          <CommunityLink kind="support">Discord Support</CommunityLink>
-        </div>
+        <Logo dark />
+        <FooterCommunications />
       </div>
-      {socials.length > 0 && (
-        <div className="footer-links">
-          {socials.map((s) => (
-            <a href={String(s.data.url)} key={s.id} rel="noopener noreferrer">
-              {s.title}
-            </a>
-          ))}
-        </div>
-      )}
+      <div className="footer-links">
+        {socials.map((s) => (
+          <a href={String(s.data.url)} key={s.id} rel="noopener noreferrer">
+            {s.title}
+          </a>
+        ))}
+      </div>
       <div className="footer-links">
         <Link href="/privacy">Privacy Policy</Link>
         <Link href="/terms">Terms & Conditions</Link>

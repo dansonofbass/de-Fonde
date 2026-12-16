@@ -1,4 +1,4 @@
-import { PartnerLogo } from "@/components/promotion";
+import { PartnerLogo, PartnerNotice } from "@/components/promotion";
 import Link from "next/link";
 import {
   Hero,
@@ -7,6 +7,7 @@ import {
   ServiceCards,
 } from "@/components/site";
 import { Testimonials } from "@/components/editorial";
+import { PartnerVideo } from "@/components/partner-video";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
@@ -17,13 +18,28 @@ export default function Home() {
         title="A better way to experience trading."
         description="Discover trading benefits, market insights, useful tools and a supportive community — all in one place."
       />
-      <section className="partner-strip" aria-label="Our brokerage partner">
-        <h2>Our brokerage partner</h2>
-        <p>Explore our partner and eligibility details.</p>
-        <PartnerLogo width={104} />
-        <Link className="button outline" href="/partners/fxpro">
-          View partner →
-        </Link>
+      <section
+        className="home-partner-section"
+        aria-label="Our brokerage partner"
+      >
+        <div className="home-partner-copy">
+          <p className="eyebrow">Our brokerage partner</p>
+          <PartnerLogo width={136} />
+          <h2>A transparent partner relationship.</h2>
+          <p>
+            Explore FxPro partner information, availability and eligibility.
+            Broker services depend on your country and the applicable entity.
+          </p>
+          <Link className="button outline" href="/partners/fxpro">
+            View partner →
+          </Link>
+          <p className="disclosure">
+            Independent affiliate, not a broker. We may receive compensation for
+            qualifying referrals. Capital is at risk.
+          </p>
+          <PartnerNotice slug="fxpro" />
+        </div>
+        <PartnerVideo />
       </section>
       <section className="services-section section" id="services">
         <p className="eyebrow">What we offer</p>

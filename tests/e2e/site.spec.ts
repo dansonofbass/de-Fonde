@@ -29,6 +29,9 @@ test("all public routes render without overflow or broken actions", async ({
     expect(response?.headers()["content-security-policy"]).toContain(
       "frame-ancestors 'none'",
     );
+    expect(response?.headers()["content-security-policy"]).not.toContain(
+      "'unsafe-eval'",
+    );
     await expect(page).toHaveTitle(/de Føndes/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
@@ -175,6 +178,26 @@ test("public page accessibility has no serious violations", async ({
   page,
 }) => {
   await page.goto("/");
+  // Audit the settled UI rather than transient text opacity during entrance effects.
+  await expect(page.locator(".artwork")).toHaveAttribute(
+    "data-enhanced",
+    "true",
+  );
+  await page.evaluate(async () => {
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.effect?.getTiming().iterations !== Infinity &&
+            animation.playState !== "paused",
+        )
+        .map((animation) => animation.finished.catch(() => {})),
+    );
+  });
   const result = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();

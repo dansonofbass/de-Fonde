@@ -50,3 +50,11 @@ export const discord = {
     "discord.com",
   ]),
 };
+/** Official public channel, shared by every Telegram CTA. */
+export const telegramUrl = "https://t.me/deFondes";
+/** Empty until the business supplies its official E.164 telephone number. */
+export const businessPhone = /^\+[1-9]\d{6,14}$/.test(
+  process.env.BUSINESS_PHONE || "",
+)
+  ? process.env.BUSINESS_PHONE!
+  : null;

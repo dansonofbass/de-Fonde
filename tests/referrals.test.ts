@@ -10,6 +10,20 @@ import {
   approvedCampaigns,
   requestCountry,
 } from "../lib/referrals";
+it("preserves the owner-supplied partner identifier while requiring hostname and launch approval", async () => {
+  vi.stubEnv(
+    "FXPRO_REFERRAL_URL",
+    "https://direct-fxpro.com/en/partner/55008358",
+  );
+  expect(await approvedReferral("fxpro", "AM")).toBeNull();
+  // Test-only approval: does not assert real-world ownership of the hostname.
+  vi.stubEnv("PARTNER_APPROVED_HOSTS", "direct-fxpro.com");
+  expect((await approvedReferral("fxpro", "AM"))?.url).toBe(
+    "https://direct-fxpro.com/en/partner/55008358",
+  );
+  vi.stubEnv("LAUNCH_APPROVED", "false");
+  expect(await approvedReferral("fxpro", "AM")).toBeNull();
+});
 const approval = {
   entity: "test-entity",
   approvalReference: "written-test-approval",

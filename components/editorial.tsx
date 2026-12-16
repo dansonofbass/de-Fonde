@@ -4,6 +4,7 @@ import { approvedCampaigns } from "@/lib/referrals";
 import { safeHttps } from "@/lib/config";
 import { EmptyState } from "./site";
 import { PartnerLogo } from "./promotion";
+import { PartnerVideo } from "./partner-video";
 export async function Testimonials() {
   const reviews = (await published("testimonials")).filter(
     (r) =>
@@ -30,9 +31,9 @@ export async function Testimonials() {
 export async function Partners() {
   return (
     <article className="partner-index-card">
-      <PartnerLogo width={160} />
       <div>
         <p className="eyebrow">Our brokerage partner</p>
+        <PartnerLogo width={136} />
         <h2>FxPro</h2>
         <p>
           Explore our partner relationship, availability and eligibility
@@ -42,6 +43,7 @@ export async function Partners() {
           View partner →
         </Link>
       </div>
+      <PartnerVideo />
     </article>
   );
 }

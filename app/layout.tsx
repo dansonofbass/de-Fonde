@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./enhancements.css";
+import "./partner-layout.css";
 import { Header, Footer } from "@/components/site";
 import { siteUrl } from "@/lib/config";
+import { ScrollReveals } from "@/components/scroll-reveals";
+import { HeaderMetrics } from "@/components/header-metrics";
 const montserrat = localFont({
   src: "../public/fonts/montserrat-latin-variable.woff2",
   weight: "100 900",
@@ -37,9 +41,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </div>
         )}
         <div className="site-shell">
-          <Header />
+          <HeaderMetrics>
+            <Header />
+          </HeaderMetrics>
           <main id="main">{children}</main>
           <Footer />
+          <ScrollReveals />
         </div>
       </body>
     </html>
