@@ -58,3 +58,9 @@ export const businessPhone = /^\+[1-9]\d{6,14}$/.test(
 )
   ? process.env.BUSINESS_PHONE!
   : null;
+
+/** Supply only the official dedicated support destination. */
+export const telegramSupportUrl = safeHttps(process.env.TELEGRAM_SUPPORT_URL, [
+  "t.me",
+]);
+export const communicationEmail = "shpport@defondes.com";

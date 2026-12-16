@@ -314,3 +314,102 @@
     right: 8px;
   }
 }
+/* Full-bleed public surfaces with readable, centered inner content. */
+@media (min-width: 1600px) {
+  :root {
+    --container: 1480px;
+  }
+}
+@media (min-width: 2200px) {
+  :root {
+    --container: 1760px;
+  }
+}
+.newsletter-banner,
+.newsletter-panel {
+  margin: 0;
+  border-radius: 0;
+  padding: 40px max(5%, calc((100% - var(--container)) / 2));
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+.page-hero + .newsletter-banner {
+  margin-top: 0;
+}
+.newsletter-banner > div > p,
+.newsletter-panel > div > p {
+  max-width: 60ch;
+}
+.newsletter-form {
+  max-width: 640px;
+  justify-self: end;
+}
+.footer-top {
+  flex-wrap: wrap;
+}
+.footer-communications {
+  max-width: 100%;
+}
+.footer-communications > a,
+.footer-communications > .communication-unconfigured {
+  min-width: 0;
+  max-width: 100%;
+}
+.footer-communications .communication-email {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.footer-communications small {
+  display: inline;
+}
+.footer-communications [aria-label^="Telegram Support"] small {
+  display: block;
+}
+.telegram-text-shine {
+  color: inherit;
+  background: linear-gradient(
+    100deg,
+    currentColor 0%,
+    currentColor 42%,
+    #fff 50%,
+    currentColor 58%,
+    currentColor 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: telegram-text-shine 5s ease-in-out infinite;
+}
+@keyframes telegram-text-shine {
+  0%,
+  78% {
+    background-position: 100% 0;
+  }
+  98%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+@media (max-width: 900px) {
+  .newsletter-banner,
+  .newsletter-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .newsletter-form {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .telegram-text-shine {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media (forced-colors: active) {
+  .telegram-text-shine {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

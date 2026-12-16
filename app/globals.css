@@ -97,7 +97,7 @@ main {
 }
 .site-shell {
   margin: auto;
-  max-width: 1600px;
+  width: 100%;
 }
 .preview-note {
   text-align: center;
@@ -788,7 +788,7 @@ footer {
 }
 @media (min-width: 1601px) {
   .site-shell {
-    border-inline: 1px solid var(--border);
+    border-inline: 0;
   }
 }
 @media (max-width: 1150px) {

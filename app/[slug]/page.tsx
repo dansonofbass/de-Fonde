@@ -1,3 +1,4 @@
+import { TelegramLink } from "@/components/telegram-link";
 import Image from "next/image";
 import Link from "next/link";
 import { ServiceDetail } from "@/components/service-detail";
@@ -8,7 +9,6 @@ import {
   ServiceCards,
   Newsletter,
   InformationCards,
-  CommunityLink,
 } from "@/components/site";
 import { legal, type LegalKey } from "@/content/site";
 import { Partners } from "@/components/editorial";
@@ -176,7 +176,7 @@ export default async function Page({
                 journey.
               </p>
               <div className="hero-actions">
-                <CommunityLink>Join our Discord</CommunityLink>
+                <TelegramLink>Telegram Channel</TelegramLink>
                 <Link className="button outline" href="/what-we-do">
                   Explore our services →
                 </Link>

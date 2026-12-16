@@ -48,7 +48,7 @@ export function ScrollReveals() {
     reduced.addEventListener("change", cancel);
     document
       .querySelectorAll(
-        "main .section-heading,main .service-card,main .information-card,main .detail-panel,main .navy-card,main .info-panels>article,main .partner-index-card,main .newsletter-banner",
+        "main .section-heading,main .service-card,main .information-card,main .detail-panel,main .navy-card,main .info-panels>article,main .partner-index-card",
       )
       .forEach((element) => observer.observe(element));
     return () => {

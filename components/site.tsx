@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TelegramLink } from "./telegram-link";
 import { FooterCommunications } from "./footer-communications";
 import { servicePaths } from "@/content/redesign";
 import Link from "next/link";
@@ -53,7 +54,7 @@ export function Header() {
       <Logo />
       <Navigation />
       <div className="header-community">
-        <CommunityLink>Join Discord</CommunityLink>
+        <TelegramLink>Telegram Channel</TelegramLink>
       </div>
     </header>
   );
@@ -115,7 +116,7 @@ export function Hero({
                   <ArrowRight size={18} />
                 </Link>
               </Button>
-              <CommunityLink>Join the community</CommunityLink>
+              <TelegramLink shine>Telegram Channel</TelegramLink>
             </div>
           </>
         )}

@@ -1,3 +1,4 @@
+import { TelegramLink } from "./telegram-link";
 import Link from "next/link";
 import { services } from "@/content/site";
 import { published } from "@/lib/content";
@@ -84,13 +85,17 @@ export async function ServiceDetail({ slug }: { slug: string }) {
                     : service.intro}
                 </h2>
                 <p>{row?.description || service.description}</p>
-                <CommunityLink
-                  kind={slug === "market-analysis" ? "analysis" : "community"}
-                >
-                  {slug === "market-analysis"
-                    ? "Access market analysis"
-                    : "Discover the community"}
-                </CommunityLink>
+                {slug === "community-of-traders" ? (
+                  <TelegramLink>Telegram Channel</TelegramLink>
+                ) : (
+                  <CommunityLink
+                    kind={slug === "market-analysis" ? "analysis" : "community"}
+                  >
+                    {slug === "market-analysis"
+                      ? "Access market analysis"
+                      : "Discover the community"}
+                  </CommunityLink>
+                )}
               </article>
               <article className="detail-panel">
                 <p className="eyebrow">Explore the service</p>
