@@ -55,6 +55,16 @@ const dataSchemas = {
     approval: approvalSchema.optional(),
   }),
   services: z.object({
+    briefings: z
+      .array(
+        z.object({
+          title: z.string().max(160),
+          body: z.string().max(6000),
+          publishedAt: z.iso.datetime(),
+        }),
+      )
+      .max(30)
+      .optional(),
     intro: z.string().max(600).optional(),
     items: z
       .array(z.tuple([z.string().max(100), z.string().max(1000)]))
@@ -62,6 +72,7 @@ const dataSchemas = {
       .optional(),
   }),
   competitions: z.object({
+    prizes: z.array(z.string().max(500)).max(20).optional(),
     approval: approvalSchema,
     warningSlug: z.string().min(1),
     rules: z.string().min(30).max(6000),
@@ -74,6 +85,9 @@ const dataSchemas = {
   }),
   utilities: z.object({
     category: z.string().max(100),
+    platform: z.string().max(200).optional(),
+    licensing: z.string().max(500).optional(),
+    price: z.string().max(100).optional(),
     url: z.url().refine((v) => v.startsWith("https://")),
     linkLabel: z.string().max(50),
   }),

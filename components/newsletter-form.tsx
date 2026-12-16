@@ -22,16 +22,32 @@ export function NewsletterForm({ enabled = false }: { enabled?: boolean }) {
   const widgetId = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || !ref.current || !window.turnstile) return;
-    const widget = window.turnstile.render(ref.current, {
-      sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
-      action: "newsletter",
-      size: "flexible",
-      theme: "light",
-      callback: (t: string) => setToken(t),
-      "expired-callback": () => setToken(""),
-    });
-    widgetId.current = widget;
-    return () => window.turnstile?.remove(widget);
+    const container = ref.current;
+    let mode = "";
+    function renderWidget() {
+      const size =
+        container.getBoundingClientRect().width < 300 ? "compact" : "flexible";
+      if (mode === size) return;
+      mode = size;
+      if (widgetId.current) window.turnstile?.remove(widgetId.current);
+      setToken("");
+      widgetId.current = window.turnstile!.render(container, {
+        sitekey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+        action: "newsletter",
+        size,
+        theme: "light",
+        callback: (t: string) => setToken(t),
+        "expired-callback": () => setToken(""),
+      });
+    }
+    renderWidget();
+    const observer = new ResizeObserver(renderWidget);
+    observer.observe(container);
+    return () => {
+      observer.disconnect();
+      if (widgetId.current) window.turnstile?.remove(widgetId.current);
+      widgetId.current = null;
+    };
   }, [ready]);
   return (
     <form

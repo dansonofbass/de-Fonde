@@ -1,5 +1,6 @@
+import { servicePaths } from "@/content/redesign";
 import { siteUrl } from "@/lib/config";
-import { services, legal } from "@/content/site";
+import { legal } from "@/content/site";
 export default function sitemap() {
   return [
     "",
@@ -7,7 +8,8 @@ export default function sitemap() {
     "/partners",
     "/newsletter",
     "/about",
-    ...services.map((s) => `/services/${s.slug}`),
+    "/partners/fxpro",
+    ...Object.values(servicePaths),
     ...Object.keys(legal).map((s) => `/${s}`),
   ].map((p) => ({ url: siteUrl + p }));
 }

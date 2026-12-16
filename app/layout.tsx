@@ -3,36 +3,21 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Header, Footer } from "@/components/site";
 import { siteUrl } from "@/lib/config";
-const manrope = localFont({
-  src: [
-    {
-      path: "../node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../node_modules/@fontsource/manrope/files/manrope-latin-800-normal.woff2",
-      weight: "800",
-      style: "normal",
-    },
-  ],
+const montserrat = localFont({
+  src: "../public/fonts/montserrat-latin-variable.woff2",
+  weight: "100 900",
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-montserrat",
 });
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "de Fønde — Beyond Trading.", template: "%s | de Fønde" },
+  title: { default: "de Føndes — Beyond Trading.", template: "%s | de Føndes" },
   description:
-    "Market perspectives, useful resources and a supportive trading community. Experience more with de Fønde.",
+    "Market perspectives, useful resources and a supportive trading community. Experience more with de Føndes.",
   openGraph: {
     type: "website",
-    siteName: "de Fønde",
-    images: ["/opengraph-image"],
+    siteName: "de Føndes",
+    images: ["/opengraph-image.png"],
   },
   robots:
     process.env.LAUNCH_APPROVED === "true"
@@ -41,14 +26,14 @@ export const metadata: Metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={montserrat.variable}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         {!process.env.NEXT_PUBLIC_SUPABASE_URL && (
           <div className="preview-note">
-            LOCAL PREVIEW · Provisional brand artwork · Live services disabled
+            LOCAL PREVIEW · Live services disabled
           </div>
         )}
         <div className="site-shell">

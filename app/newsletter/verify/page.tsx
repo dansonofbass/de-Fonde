@@ -13,7 +13,7 @@ export default async function Verify({
   const { result } = await searchParams;
   return (
     <section className="legal-page">
-      <p className="eyebrow">de Fønde Newsletter</p>
+      <p className="eyebrow">de Føndes Newsletter</p>
       <h1>{result === "success" ? "You’re on the list." : "One last step."}</h1>
       {result ? (
         <p role="status">
@@ -24,7 +24,7 @@ export default async function Verify({
       ) : (
         <>
           <p>
-            Confirm that you would like to receive the de Fønde editorial
+            Confirm that you would like to receive the de Føndes editorial
             newsletter.
           </p>
           <TokenConfirmation

@@ -1,4 +1,4 @@
-import { PartnerLogo, PartnerNotice } from "@/components/promotion";
+import { PartnerLogo } from "@/components/promotion";
 import Link from "next/link";
 import {
   Hero,
@@ -14,35 +14,54 @@ export default function Home() {
       <Hero
         home
         eyebrow="Beyond Trading."
-        title="A Better Way to Experience Trading."
+        title="A better way to experience trading."
         description="Discover trading benefits, market insights, useful tools and a supportive community — all in one place."
       />
-      <div className="hero-newsletter">
-        <Newsletter />
-      </div>
-      <section className="partner-strip">
-        <SectionHeading title="Our Partner">
-          An independent community. A trusted connection.
-          <br />
-          <Link href="/partners">Explore our brokerage partner →</Link>
-        </SectionHeading>
-        <div className="partner-name">
-          <PartnerLogo />
-        </div>
+      <section className="partner-strip" aria-label="Our brokerage partner">
+        <h2>Our brokerage partner</h2>
+        <p>Explore our partner and eligibility details.</p>
+        <PartnerLogo width={104} />
+        <Link className="button outline" href="/partners/fxpro">
+          View partner →
+        </Link>
       </section>
-      <PartnerNotice slug="fxpro" />
-      <section className="services-section">
-        <SectionHeading title="What We Offer">
-          A complete trading hub with insights, tools,
-          <br />
-          and a community that trades together.
+      <section className="services-section section" id="services">
+        <p className="eyebrow">What we offer</p>
+        <SectionHeading title="More than a trading platform.">
+          Five ways to make your trading journey more connected.
         </SectionHeading>
         <ServiceCards />
       </section>
-      <section className="testimonials-section">
-        <SectionHeading title="Trusted by Traders">
-          Real experiences from our community.
+      <section className="testimonials-section section">
+        <p className="eyebrow">Our community</p>
+        <SectionHeading title="Trusted by traders.">
+          Real experiences from the people behind the trades.
         </SectionHeading>
+        <div className="information-grid">
+          {[
+            [
+              "Cashback",
+              "Transparent rewards",
+              "Clear conditions and eligibility, when approved benefits become available.",
+            ],
+            [
+              "Support",
+              "People you can reach",
+              "Access our Discord support and get help with your eligibility questions.",
+            ],
+            [
+              "Community",
+              "Built around traders",
+              "Join discussions, market updates and community activities.",
+            ],
+          ].map(([label, title, text]) => (
+            <article className="information-card" key={label}>
+              <p className="eyebrow">{label}</p>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
+        </div>
         <Testimonials />
       </section>
       <Newsletter banner />

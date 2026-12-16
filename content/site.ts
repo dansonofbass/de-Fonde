@@ -1,7 +1,7 @@
 export const services = [
   {
     slug: "trading-cashbacks",
-    title: "Trading Cashbacks",
+    title: "Trading cashbacks",
     description:
       "Explore activity-based partner benefits, subject to approval and eligibility.",
     icon: "coins",
@@ -23,7 +23,7 @@ export const services = [
   },
   {
     slug: "competitions-rewards",
-    title: "Competitions & Rewards",
+    title: "Competitions & rewards",
     description:
       "Community events, shared challenges and opportunities to connect.",
     icon: "trophy",
@@ -41,7 +41,7 @@ export const services = [
   },
   {
     slug: "market-analysis",
-    title: "Market Analysis",
+    title: "Market analysis",
     description:
       "A wider perspective on the markets, with timely insights and ideas.",
     icon: "chart",
@@ -63,7 +63,7 @@ export const services = [
   },
   {
     slug: "community-of-traders",
-    title: "Community of Traders",
+    title: "Trading community",
     description: "A supportive space to learn, share ideas and grow together.",
     icon: "users",
     intro: "Different perspectives. A shared passion.",
@@ -84,7 +84,7 @@ export const services = [
   },
   {
     slug: "trading-utilities",
-    title: "Trading Utilities",
+    title: "Trading utilities",
     description: "Useful tools and resources to support your everyday trading.",
     icon: "layers",
     intro: "Bring a little more clarity to your routine.",
@@ -114,7 +114,7 @@ export const legal = {
     sections: [
       [
         "Who we are",
-        "de Fønde is an independent affiliate and community hub. The legal operator, address, jurisdiction and privacy contact must be supplied before launch.",
+        "de Føndes is an independent affiliate and community hub. The legal operator, address, jurisdiction and privacy contact must be supplied before launch.",
       ],
       [
         "Newsletter data",
@@ -139,7 +139,7 @@ export const legal = {
     sections: [
       [
         "Independent information",
-        "de Fønde provides community and educational content. We are not a broker, asset manager or regulated investment adviser. We do not execute trades or accept deposits.",
+        "de Føndes provides community and educational content. We are not a broker, asset manager or regulated investment adviser. We do not execute trades or accept deposits.",
       ],
       [
         "Use of content",
@@ -160,7 +160,7 @@ export const legal = {
     sections: [
       [
         "Our relationship",
-        "de Fønde is an independent affiliate and community hub. We may earn a commission from approved partner referrals at no extra cost to you.",
+        "de Føndes is an independent affiliate and community hub. We may earn a commission from approved partner referrals at no extra cost to you.",
       ],
       [
         "Your decision",

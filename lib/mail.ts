@@ -20,8 +20,8 @@ export async function sendVerification(
     body: JSON.stringify({
       from: process.env.NEWSLETTER_FROM_EMAIL,
       to: [email],
-      subject: "Confirm your de Fønde newsletter subscription",
-      text: `Beyond Trading.\n\nPlease confirm your editorial newsletter subscription:\n${verify}\n\nThis link expires in 24 hours. If you did not request this email, ignore it.\n\nUnsubscribe or cancel your request:\n${leave}\n\nde Fønde is an independent affiliate and community hub. Capital is at risk.`,
+      subject: "Confirm your de Føndes newsletter subscription",
+      text: `Beyond Trading.\n\nPlease confirm your editorial newsletter subscription:\n${verify}\n\nThis link expires in 24 hours. If you did not request this email, ignore it.\n\nUnsubscribe or cancel your request:\n${leave}\n\nde Føndes is an independent affiliate and community hub. Capital is at risk.`,
     }),
     signal: AbortSignal.timeout(10000),
   });

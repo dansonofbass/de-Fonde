@@ -1,3 +1,27 @@
+# Redesign handover — 16 December 2026
+
+- [x] Inspect eight-page redesign document and all ten approved PNG references.
+- [x] Implement all eleven requested pages, responsive shared components and legacy redirects.
+- [x] Preserve exact original logo PNGs, original icon and banner social artwork.
+- [x] Apply labeled brand palette and self-hosted Montserrat.
+- [x] Preserve private admin, CMS, Supabase/Auth, API security, RLS, Resend, newsletter, affiliate tracking and existing launch restrictions.
+- [x] Keep cashback commercial values in draft configuration; show pending public state.
+- [x] Retain approved-only testimonials, competitions and external referral destinations.
+- [x] Run lint, typecheck, unit, build and browser checks; inspect responsive screenshots.
+- [x] Exclude environment files, reference documents, unused brand boards and QA artifacts from Git/deployment.
+- [ ] Operator/legal/broker/country approval and complete approved offer terms before any financial campaign.
+- [ ] Verify official Discord invitation, analysis and support ticket destinations where missing.
+- [ ] Verify sender domain, policy and mailing approval before unrestricted subscriptions.
+- [ ] Approve genuine testimonial permissions before publication.
+- [ ] Verify ownership and Vercel configuration before changing to defondes.com. Existing canonical origin remains configured through NEXT_PUBLIC_SITE_URL.
+
+No approval flags, credentials, DNS, deployment protection settings or database records were changed as part of the visual redesign. Git publication and deployment results are in the final task report.
+
+
+---
+
+Previous implementation notes (historical; the redesign notes above take precedence):
+
 # Launch checklist
 
 The repository is prepared for review and deployment configuration. The owner authorized a protected non-commercial testing release to the existing GitHub and Vercel projects. Do not enable `LAUNCH_APPROVED` until the blocking items below are resolved.

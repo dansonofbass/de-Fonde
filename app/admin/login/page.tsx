@@ -10,7 +10,7 @@ export default async function Login({
     <section className="legal-page">
       <p className="eyebrow">Private workspace</p>
       <h1>Admin sign in</h1>
-      <p>Access is restricted to authorised de Fønde administrators.</p>
+      <p>Access is restricted to authorised de Føndes administrators.</p>
       {!configured && (
         <div className="legal-notice">
           Admin authentication is unavailable until Supabase is configured. No

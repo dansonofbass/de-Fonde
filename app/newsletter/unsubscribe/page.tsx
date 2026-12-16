@@ -27,7 +27,7 @@ export default async function Unsubscribe({
         </p>
       ) : (
         <>
-          <p>Confirm below to stop receiving the de Fønde newsletter.</p>
+          <p>Confirm below to stop receiving the de Føndes newsletter.</p>
           <TokenConfirmation action={unsubscribe} label="Confirm unsubscribe" />
         </>
       )}

@@ -3,7 +3,7 @@ import { published } from "@/lib/content";
 import { approvedCampaigns } from "@/lib/referrals";
 import { safeHttps } from "@/lib/config";
 import { EmptyState } from "./site";
-import { PartnerLogo, Promotion } from "./promotion";
+import { PartnerLogo } from "./promotion";
 export async function Testimonials() {
   const reviews = (await published("testimonials")).filter(
     (r) =>
@@ -22,72 +22,27 @@ export async function Testimonials() {
       ))}
     </div>
   ) : (
-    <EmptyState title="A community built on trust">
-      Member stories will be shared here once we have permission to publish
-      them. No reviews have been published yet.
-    </EmptyState>
+    <p className="testimonial-pending">
+      Member testimonials will be added as verified feedback becomes available.
+    </p>
   );
 }
 export async function Partners() {
-  const rows = await published("partners");
-  const partners = rows.length
-    ? rows
-    : [
-        {
-          id: "fxpro",
-          slug: "fxpro",
-          title: "FxPro",
-          description:
-            "Broker services, platforms, instruments and account availability depend on the relevant FxPro entity and your country of residence.",
-          data: {},
-        },
-      ];
   return (
-    <>
-      {partners.map((p) => (
-        <article className="partner-detail" key={p.id}>
-          {p.slug === "fxpro" ? (
-            <PartnerLogo width={210} />
-          ) : (
-            <div className="partner-placeholder">{p.title}</div>
-          )}
-          <div>
-            <p className="eyebrow">Our brokerage partner</p>
-            <h2>{p.title}</h2>
-            <p>{p.description}</p>
-            {(["platforms", "instruments", "benefits"] as const).map((k) => {
-              const values = (p.data as Record<string, unknown>)[k];
-              return Array.isArray(values) && values.length > 0 ? (
-                <section key={k}>
-                  <h3>
-                    {k === "benefits"
-                      ? "Partner benefits"
-                      : k[0].toUpperCase() + k.slice(1)}
-                  </h3>
-                  <ul>
-                    {values.map((v, i) => (
-                      <li key={i}>{String(v)}</li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null;
-            })}
-            <Promotion slug={p.slug} />
-            {!rows.length && (
-              <EmptyState title="Partner registration is not available yet">
-                Approved broker details, referral links and current
-                jurisdiction-specific risk warnings are required before
-                registration opens.
-              </EmptyState>
-            )}
-          </div>
-        </article>
-      ))}
-      <p className="disclosure">
-        Affiliate disclosure: we may earn a commission from approved partner
-        referrals at no extra cost to you. Capital is at risk.
-      </p>
-    </>
+    <article className="partner-index-card">
+      <PartnerLogo width={160} />
+      <div>
+        <p className="eyebrow">Our brokerage partner</p>
+        <h2>FxPro</h2>
+        <p>
+          Explore our partner relationship, availability and eligibility
+          details.
+        </p>
+        <Link className="button outline" href="/partners/fxpro">
+          View partner →
+        </Link>
+      </div>
+    </article>
   );
 }
 export async function Utilities() {
@@ -101,6 +56,16 @@ export async function Utilities() {
           <p className="eyebrow">{String(r.data.category || "Resource")}</p>
           <h3>{r.title}</h3>
           <p>{r.description}</p>
+          <dl>
+            {["platform", "licensing", "price"].map((key) =>
+              typeof r.data[key] === "string" ? (
+                <div key={key}>
+                  <dt>{key}</dt>
+                  <dd>{String(r.data[key])}</dd>
+                </div>
+              ) : null,
+            )}
+          </dl>
           <a
             className="button outline"
             href={String(r.data.url)}
@@ -141,6 +106,16 @@ export async function Competitions() {
                   <article className="information-card" key={r.id}>
                     <h3>{r.title}</h3>
                     <p>{r.description}</p>
+                    {Array.isArray(r.data.prizes) && (
+                      <>
+                        <h4>Approved prizes</h4>
+                        <ul>
+                          {r.data.prizes.map((prize, i) => (
+                            <li key={i}>{String(prize)}</li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
                     <h4>Eligibility</h4>
                     <p>{String(r.data.eligibility)}</p>
                     <h4>Rules & terms</h4>

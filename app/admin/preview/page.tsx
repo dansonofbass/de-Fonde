@@ -19,7 +19,7 @@ export default async function Preview() {
       <InformationCards
         items={[
           [
-            "1. Register through de Fønde",
+            "1. Register through de Føndes",
             "Draft only: use an approved partner referral link. Registration itself never earns cashback.",
           ],
           [

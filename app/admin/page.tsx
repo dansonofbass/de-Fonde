@@ -137,7 +137,7 @@ export default async function Admin({
     <section className="page-content">
       <div className="admin-row">
         <div>
-          <p className="eyebrow">de Fønde workspace</p>
+          <p className="eyebrow">de Føndes workspace</p>
           <h1 style={{ fontSize: 36 }}>Administration</h1>
         </div>
         <form action={logout}>

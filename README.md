@@ -1,3 +1,25 @@
+# de Føndes — Beyond Trading.
+
+## Brand redesign — 16 December 2026
+
+The existing Next.js application now follows the eight-page document in the private design directory. Original source documents and brand boards remain ignored by Git and Vercel.
+
+- Public pages: /, /what-we-do, /cashbacks, /competitions, /market-analysis, /community, /utilities, /partners, /partners/fxpro, /newsletter, /about. Four legal pages, verification and unsubscribe retain their existing routes. Old /services/:slug URLs redirect permanently to the corresponding dedicated routes.
+- Source palette: navy #0B1D3A, charcoal #1B212B, steel blue #3F6EA5, silver #C0C7D1, off-white #F6F5F2. The PNG labels override the brief's differing charcoal and steel-blue values. Tokens are centralized in app/globals.css.
+- Typography: self-hosted variable Montserrat, with its SIL Open Font License in public/fonts. No runtime font provider or new dependency.
+- Approved original artwork: 06_light_background_logo.png (header/footer), 07_dark_background_logo.png (About), 08_app_icon.png (browser and Apple icons), 02_website_hero_banner.png (Open Graph). Files are copied unchanged; no background removal, cropping, recoloring or logo reconstruction. Existing FxPro artwork is retained unchanged. Other brand boards are private references only.
+- Shared frontend: Header, Navigation, Logo, Hero, Artwork, ServiceCards, SectionHeading, InformationCards, Newsletter, NewsletterForm, Footer, Testimonials, Partners, Utilities, Competitions, PartnerLogo, Promotion, ServiceDetail. The chart is decorative SVG geometry, without prices or dates.
+- CMS keeps existing identifiers and records. Utility JSON optionally supports platform, licensing and price. Service JSON optionally supports briefings with title, body and ISO publishedAt. Competition JSON optionally supports approved prizes. Existing record validation and publication gates still apply.
+- Proposed cashback values are draft configuration in content/redesign.ts. They are never rendered as active terms. Enabling a future programme requires a reviewed implementation of the existing commercial approval requirements.
+- Canonicals continue to use NEXT_PUBLIC_SITE_URL. defondes.com is a target only; no DNS, domain or launch flags were changed.
+
+Run pnpm lint, pnpm typecheck, pnpm test, pnpm build and pnpm test:e2e. Browser tests cover all 15 public content/legal routes at 320, 375, 768, 1024 and 1440 pixels. Local screenshot evidence lives under .tools/qa and test-results/screenshots and is excluded from publication.
+
+
+---
+
+Previous implementation notes (historical; the redesign notes above take precedence):
+
 # de Fønde
 
 A complete Next.js App Router website with a deliberately fail-closed launch configuration. Public editorial pages work without credentials. Admin access, newsletter subscriptions and referrals require real configuration; no fake accounts, reviews, feeds or campaign approvals are shipped.

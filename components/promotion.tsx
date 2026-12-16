@@ -3,14 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { ReferralLink } from "./referral-link";
 import Image from "next/image";
 import { publishedCurrent } from "@/lib/content";
-export async function PartnerLogo({
-  slug = "fxpro",
-  width = 136,
-}: {
-  slug?: string;
-  width?: number;
-}) {
-  const ref = await approvedReferral(slug, await requestCountry());
+export async function PartnerLogo({ width = 136 }: { width?: number }) {
   const image = (
     <Image
       src="/images/partners/FxPro_Partner_logo-2.png"
@@ -20,13 +13,7 @@ export async function PartnerLogo({
       loading="eager"
     />
   );
-  return ref ? (
-    <ReferralLink className="partner-logo-link" href={ref.url} slug={slug}>
-      {image}
-    </ReferralLink>
-  ) : (
-    image
-  );
+  return image;
 }
 export async function FooterWarnings() {
   if (
@@ -59,7 +46,7 @@ export async function Promotion({ slug }: { slug: string }) {
   return (
     <section className="promotion">
       <ReferralLink href={ref.url} slug={slug}>
-        Open an {ref.partner.title} Account <ArrowRight size={17} />
+        Visit {ref.partner.title} <ArrowRight size={17} />
       </ReferralLink>
       <p className="disclosure">
         We may earn a commission from this referral at no extra cost to you.

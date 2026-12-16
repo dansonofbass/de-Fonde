@@ -1,16 +1,18 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { servicePaths } from "../../content/redesign";
 const routes = [
   "/",
   "/what-we-do",
   "/partners",
   "/newsletter",
   "/about",
-  "/services/trading-cashbacks",
-  "/services/competitions-rewards",
-  "/services/market-analysis",
-  "/services/community-of-traders",
-  "/services/trading-utilities",
+  "/cashbacks",
+  "/competitions",
+  "/market-analysis",
+  "/community",
+  "/utilities",
+  "/partners/fxpro",
   "/privacy",
   "/terms",
   "/affiliate-disclosure",
@@ -27,7 +29,7 @@ test("all public routes render without overflow or broken actions", async ({
     expect(response?.headers()["content-security-policy"]).toContain(
       "frame-ancestors 'none'",
     );
-    await expect(page).toHaveTitle(/de Fønde/);
+    await expect(page).toHaveTitle(/de Føndes/);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
       /.+/,
@@ -46,7 +48,7 @@ test("all public routes render without overflow or broken actions", async ({
       ),
     ).toBe(true);
     expect(await page.locator('a[href="#"]').count()).toBe(0);
-    if (["/", "/partners", "/services/community-of-traders"].includes(route))
+    if (["/", "/partners", "/community", "/about"].includes(route))
       await page.locator("img").evaluateAll((images) =>
         Promise.all(
           images.map((img) => {
@@ -67,12 +69,12 @@ test("all public routes render without overflow or broken actions", async ({
 test("navigation, services and mobile menu work", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Explore Our Benefits" }).click();
-  await expect(page).toHaveURL("/what-we-do");
+  await expect(page).toHaveURL(/\/#services$/);
   await page
-    .getByRole("link", { name: /Market Analysis/ })
+    .getByRole("link", { name: /Market analysis/i })
     .first()
     .click();
-  await expect(page).toHaveURL("/services/market-analysis");
+  await expect(page).toHaveURL("/market-analysis");
   if (await page.getByRole("button", { name: "Open navigation" }).isVisible())
     await page.getByRole("button", { name: "Open navigation" }).click();
   await page
@@ -80,6 +82,31 @@ test("navigation, services and mobile menu work", async ({ page }) => {
     .getByRole("link", { name: "About", exact: true })
     .click();
   await expect(page.locator("h1")).toHaveText("About Us");
+});
+test("legacy services redirect and partner discovery stays internal", async ({
+  page,
+  request,
+}) => {
+  for (const [slug, path] of Object.entries(servicePaths)) {
+    const response = await request.get(`/services/${slug}`, {
+      maxRedirects: 0,
+    });
+    expect(response.status()).toBe(308);
+    expect(response.headers().location).toBe(path);
+  }
+  await page.goto("/");
+  await page.getByRole("link", { name: "View partner", exact: false }).click();
+  await expect(page).toHaveURL("/partners/fxpro");
+  await expect(
+    page.getByRole("button", { name: /Visit FxPro/ }),
+  ).toBeDisabled();
+  if (await page.getByRole("button", { name: "Open navigation" }).isVisible())
+    await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(
+    page
+      .getByRole("navigation")
+      .getByRole("link", { name: "Partners", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
 });
 test("missing configuration fails closed", async ({ page, request }) => {
   await page.goto("/newsletter");

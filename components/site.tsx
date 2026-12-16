@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { servicePaths } from "@/content/redesign";
 import Link from "next/link";
 import { FooterWarnings } from "./promotion";
 import {
@@ -9,7 +11,6 @@ import {
   Layers,
   MessagesSquare,
   ShieldCheck,
-  CalendarDays,
 } from "lucide-react";
 import { Navigation } from "./navigation";
 import { Artwork } from "./artwork";
@@ -30,11 +31,15 @@ export const icons = {
 };
 export function Logo() {
   return (
-    <Link className="logo" href="/" title="de Fønde home">
-      <span className="logo-mark" aria-hidden="true">
-        ƒ
-      </span>
-      <span>de Fønde</span>
+    <Link className="logo" href="/" aria-label="de Føndes home">
+      <Image
+        src="/images/brand/06_light_background_logo.png"
+        alt="de Føndes — Beyond Trading."
+        width={608}
+        height={161}
+        sizes="(max-width: 600px) 170px, 240px"
+        preload
+      />
     </Link>
   );
 }
@@ -43,6 +48,9 @@ export function Header() {
     <header className="header">
       <Logo />
       <Navigation />
+      <div className="header-community">
+        <CommunityLink>Join Discord</CommunityLink>
+      </div>
     </header>
   );
 }
@@ -89,22 +97,22 @@ export function Hero({
   return (
     <section className={home ? "hero home-hero" : "hero page-hero"}>
       <div className="hero-copy">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+        <p className="eyebrow">{eyebrow || "Beyond Trading"}</p>
         <h1>{title}</h1>
         <p className="hero-description">{description}</p>
         {home && (
           <div className="hero-actions">
             <Button asChild>
-              <Link href="/what-we-do">
-                Explore Our Benefits
+              <Link href="#services">
+                Explore our benefits
                 <ArrowRight size={18} />
               </Link>
             </Button>
-            <CommunityLink />
+            <CommunityLink>Join the community</CommunityLink>
           </div>
         )}
       </div>
-      <Artwork />
+      {home && <Artwork />}
     </section>
   );
 }
@@ -112,24 +120,25 @@ export async function ServiceCards() {
   const rows = await published("services");
   return (
     <div className="service-grid">
-      {services.map((s) => {
+      {services.map((s, i) => {
         const record = ["trading-cashbacks", "competitions-rewards"].includes(
           s.slug,
         )
           ? undefined
           : rows.find((r) => r.slug === s.slug);
-        const Icon = icons[s.icon];
         return (
           <Link
             className="service-card"
-            href={`/services/${s.slug}`}
+            href={servicePaths[s.slug]}
             key={s.slug}
           >
-            <Icon className="service-icon" size={43} strokeWidth={1.6} />
+            <span className="card-number">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <h3>{record?.title || s.title}</h3>
             <p>{record?.description || s.description}</p>
             <span className="card-arrow">
-              <span className="sr-only">Learn more</span>
+              <span>Explore</span>
               <ArrowRight size={21} />
             </span>
           </Link>
@@ -167,11 +176,11 @@ export function Newsletter({ banner = false }: { banner?: boolean }) {
   return (
     <section className={banner ? "newsletter-banner" : "newsletter-panel"}>
       <div>
-        <MailIcon />
-        <h2>Stay Beyond the Markets.</h2>
+        <p className="eyebrow">Newsletter</p>
+        <h2>Stay beyond the markets.</h2>
         <p>
-          Market insights, trading resources and community news.
-          <br />A fresh perspective, straight to your inbox.
+          Market insights, trading resources and community news, straight to
+          your inbox.
         </p>
       </div>
       <NewsletterForm enabled={enabled} />
@@ -182,13 +191,6 @@ export function Newsletter({ banner = false }: { banner?: boolean }) {
         </p>
       )}
     </section>
-  );
-}
-function MailIcon() {
-  return (
-    <span className="newsletter-symbol" aria-hidden="true">
-      ✉
-    </span>
   );
 }
 export async function Footer() {
@@ -223,14 +225,16 @@ export async function Footer() {
         <Link href="/risk-disclosure">Risk Disclosure</Link>
       </div>
       <p className="disclosure">
-        de Fønde is an independent affiliate and community hub. We may earn a
+        de Føndes is an independent affiliate and community hub. We may earn a
         commission from partner referrals at no extra cost to you. Trading
         involves risk. Capital is at risk. Past performance is not a reliable
         indicator of future results.
       </p>
       <FooterWarnings />
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} de Fønde. All rights reserved.</span>
+        <span>
+          © {new Date().getFullYear()} de Føndes. All rights reserved.
+        </span>
         <Consent />
       </div>
     </footer>
@@ -260,11 +264,7 @@ export function InformationCards({
     <div className="information-grid">
       {items.map(([title, text], i) => (
         <article className="information-card" key={title}>
-          {i % 2 ? (
-            <CalendarDays size={30} />
-          ) : (
-            <ChartNoAxesCombined size={30} />
-          )}
+          <span className="card-number">{String(i + 1).padStart(2, "0")}</span>
           <h3>{title}</h3>
           <p>{text}</p>
         </article>

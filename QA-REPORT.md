@@ -1,3 +1,35 @@
+# Redesign verification — 16 December 2026
+
+## Reference and visual review
+
+Read all document text, developer notes and the page-eight checklist; extracted and visually inspected all seven original-resolution embedded page mockups. Individually inspected all ten brand PNGs. No reference document or unused board is included in the production source set.
+
+The implementation preserves the mockup's navigation, rectangular navy hero, partner strip, five numbered cards, community cards, newsletter and silver footer order. Detail pages use silver title regions and balanced panels. Approved PNG logos replace the mockup's illustrative marks; Montserrat and the labeled palette replace provisional tokens. Required risk disclosures and pending approval messages intentionally occupy more space than the concepts.
+
+Actual rendered screenshots were captured for all redesigned pages and four legal pages at 320, 375, 768, 1024 and 1440 pixels. Before screenshots use the unchanged previous Git revision in an isolated local build; there was no previous dedicated FxPro detail route. Evidence directories are .tools/qa/before, .tools/qa/after and .tools/qa/contact-sheets. See the final task report for linked previews.
+
+## Checks
+
+- pnpm lint: passed.
+- pnpm typecheck: passed.
+- pnpm test: 65 tests across 10 files passed.
+- pnpm build: passed with the existing Next.js 16.5.1 installation; no upgrade or migration.
+- Browser verification: 35 checks across five viewport projects, including route metadata, no overflow, no placeholder anchors, no page JavaScript errors, navigation, internal partner discovery, permanent legacy redirects, disabled external registration, private admin redirects, forbidden export, rejected newsletter requests, token confirmation and privacy consent persistence. Homepage axe audit passed at all five widths.
+- Existing tests cover newsletter policy/route validation, Turnstile server checks, consent/double opt-in protections, mail, referral policy, jurisdiction/launch gates, admin authorization, export and database behavior.
+- Original production image copies match source bytes; source references remain unchanged.
+- Git candidate secret audit passed; environment/private documents excluded.
+
+Tests use isolated local data and mocked external providers. No real email was sent, no production records were changed, and authenticated production admin actions, actual Resend delivery and real Turnstile challenges were not reverified during this redesign. The official widget uses flexible mode at 300px or wider and compact mode below that container width; its iframe and branding are untouched.
+
+## Remaining launch conditions
+
+Existing broker/legal/jurisdiction approvals, approved referral configuration, Discord destinations, sender-domain/mailing approval and testimonial permissions remain required wherever absent. No missing logo asset blocker remains. Production access protection is preserved. Deployment and commit identifiers are recorded in the task's final report.
+
+
+---
+
+Previous implementation notes (historical; the redesign notes above take precedence):
+
 # Verification report
 
 Verified locally on 9 December 2026. The production build was served with `next start`; no external deployment was created.
