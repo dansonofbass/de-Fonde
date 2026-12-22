@@ -1,3 +1,4 @@
+import { CommercialPage, MarketDisclaimer } from "./document-update";
 import { TelegramLink } from "./telegram-link";
 import Link from "next/link";
 import { services } from "@/content/site";
@@ -5,6 +6,7 @@ import { published } from "@/lib/content";
 import { Utilities, Competitions } from "./editorial";
 import { Hero, CommunityLink, EmptyState } from "./site";
 export async function ServiceDetail({ slug }: { slug: string }) {
+  if (["trading-cashbacks", "competitions-rewards"].includes(slug)) return <CommercialPage cashback={slug === "trading-cashbacks"} />;
   const service = services.find((s) => s.slug === slug)!;
   const row = ["trading-cashbacks", "competitions-rewards"].includes(slug)
     ? undefined
@@ -24,6 +26,7 @@ export async function ServiceDetail({ slug }: { slug: string }) {
         description={row?.description || service.description}
       />
       <section className="page-content">
+        {slug === "market-analysis" && <MarketDisclaimer />}
         {slug === "trading-cashbacks" ? (
           <div className="detail-grid">
             <article className="navy-card">

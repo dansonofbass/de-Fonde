@@ -60,7 +60,12 @@ export const businessPhone = /^\+[1-9]\d{6,14}$/.test(
   : null;
 
 /** Supply only the official dedicated support destination. */
-export const telegramSupportUrl = safeHttps(process.env.TELEGRAM_SUPPORT_URL, [
+export const telegramSupportUrl = safeHttps(process.env.TELEGRAM_SUPPORT_URL || "https://t.me/deFondes_Support", [
   "t.me",
 ]);
-export const communicationEmail = "shpport@defondes.com";
+export const communicationEmail = "support@defondes.com";
+
+export const privacyEmail: string | null = null;
+export const supportEmailVerified = false;
+
+export const fxproReferralUrl = "https://direct-fxpro.com/en/partner/55008358";

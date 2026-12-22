@@ -1,3 +1,5 @@
+import documentCopy from "@/content/document-copy.json";
+import { telegramSupportUrl } from "@/lib/config";
 import Image from "next/image";
 import { TelegramLink } from "./telegram-link";
 import { FooterCommunications } from "./footer-communications";
@@ -68,14 +70,14 @@ export async function CommunityLink({
 }) {
   const settings = await published("site_settings");
   const setting = settings.find((s) => s.slug === `discord-${kind}`);
-  const url =
+  const url = kind === "support" ? telegramSupportUrl :
     safeHttps(
       typeof setting?.data.url === "string" ? setting.data.url : undefined,
       ["discord.gg", "discord.com"],
     ) || discord[kind];
   return url ? (
     <Button asChild variant="outline">
-      <a href={url} rel="noopener noreferrer">
+      <a href={url} target="_blank" rel="noopener noreferrer">
         <MessagesSquare size={19} />
         {children}
         <ArrowRight size={17} />
@@ -230,12 +232,7 @@ export async function Footer() {
         <Link href="/affiliate-disclosure">Affiliate Disclosure</Link>
         <Link href="/risk-disclosure">Risk Disclosure</Link>
       </div>
-      <p className="disclosure">
-        de Føndes is an independent affiliate and community hub. We may earn a
-        commission from partner referrals at no extra cost to you. Trading
-        involves risk. Capital is at risk. Past performance is not a reliable
-        indicator of future results.
-      </p>
+      <p className="disclosure">{documentCopy.footer}</p>
       <FooterWarnings />
       <div className="footer-bottom">
         <span>

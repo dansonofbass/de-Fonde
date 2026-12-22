@@ -105,3 +105,7 @@ The real Turnstile widget did not complete automatically in headless Chromium. H
 Revoke the chat-exposed Supabase setup token after setup. Rotate other previously exposed private credentials before unrestricted access. The owner administrator password is only in ignored `.env.admin.local`; the setup token is only in ignored `.env.setup.local`. Neither was included in Vercel runtime variables or Git commits.
 
 Final protection verification: Following explicit owner approval, Vercel Authentication was enabled for all deployments of project defonde (ssoProtection.deploymentType=all). Anonymous access to https://defonde.vercel.app returns HTTP 302 to the authentication flow. Latest deployment cd9b473 is READY. Human verification of the real Turnstile challenge and revocation of the setup PAT remain required.
+
+Content/policy update: 66 existing tests passed; initial lint/typecheck/build passed. See docs/CONTENT-POLICY-UPDATE.md and .tools/qa/content-update-browser.json for scope, remaining work and browser checks.
+
+Final content update: lint/typecheck passed; 66/66 tests passed. Browser sweep: 8 routes x 375/1440/2560 widths returned HTTP 200 with no horizontal overflow and Telegram Support present. Representative mobile cashback, desktop privacy and ultrawide competitions screenshots inspected. Screenshots: .tools/qa/update-*.png. This is not a complete provider-side privacy audit or full end-to-end regression run.

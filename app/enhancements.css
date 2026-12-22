@@ -388,3 +388,21 @@ footer button:focus-visible,
     opacity: 0 !important;
   }
 }
+.document-legal section { scroll-margin-top: 110px; border-bottom: 1px solid #c0c7d1; padding: 24px 0; }
+.document-legal p { white-space: pre-line; line-height: 1.85; }
+.document-legal mark { background: #f0e8ce; color: #1b212b; }
+.legal-contents { margin: 28px 0; padding: 20px; border: 1px solid #c0c7d1; }
+.legal-contents a { display: block; padding: 7px 0; }
+.event-categories { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }
+.cashback-faq { border-bottom: 1px solid #c0c7d1; padding: 20px 0; }
+.cashback-faq summary, .legal-contents summary { cursor: pointer; font-weight: 600; }
+.cashback-faq[open] p { animation: faq-open .2s ease-out; }
+@keyframes faq-open { from {opacity:0;transform:translateY(-4px)} to {opacity:1;transform:none} }
+@media(max-width:1000px) { .event-categories {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:600px) { .event-categories {grid-template-columns:1fr;} }
+@media(prefers-reduced-motion:reduce) { .cashback-faq[open] p {animation:none;} }
+.document-legal p, .cashback-faq p { color: #34445b; }
+.cashback-faq p { line-height: 1.8; }
+.event-categories + h2, .page-content > h2 { margin-top: 32px; }
+.event-categories .information-card { transition: border-color .2s ease; }
+.event-categories .information-card:hover { border-color: #3f6ea5; }

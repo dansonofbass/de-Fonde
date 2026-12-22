@@ -1,4 +1,6 @@
 "use client";
+import copy from "@/content/notices.json";
+import Link from "next/link";
 export function ReferralLink({
   href,
   slug,
@@ -11,7 +13,7 @@ export function ReferralLink({
   className?: string;
 }) {
   return (
-    <a
+    <><p className="disclosure">{copy.partner} <Link href="/affiliate-disclosure">Affiliate Disclosure</Link></p><a
       className={className}
       href={href}
       rel="sponsored noopener noreferrer"
@@ -30,6 +32,6 @@ export function ReferralLink({
       }}
     >
       {children}
-    </a>
+    </a></>
   );
 }

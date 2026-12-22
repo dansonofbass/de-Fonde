@@ -1,7 +1,9 @@
+import { ReferralLink } from "@/components/referral-link";
+import { fxproReferralUrl } from "@/lib/config";
 import { PartnerVideo } from "@/components/partner-video";
 import Link from "next/link";
 import { Hero } from "@/components/site";
-import { PartnerLogo, Promotion, PartnerNotice } from "@/components/promotion";
+import { PartnerLogo, PartnerNotice } from "@/components/promotion";
 import { approvedReferral, requestCountry } from "@/lib/referrals";
 export const metadata = {
   title: "FxPro partner",
@@ -48,18 +50,9 @@ export default async function FxPro() {
                   </section>
                 ) : null;
               })}
-            <Promotion slug="fxpro" />
-            {!approved && (
-              <>
-                <button className="button primary" disabled>
-                  Visit FxPro — unavailable
-                </button>
-                <p className="muted">
-                  Partner registration is not available yet. Approved referral
-                  details and jurisdiction-specific terms are required.
-                </p>
-              </>
-            )}
+            <ReferralLink href={fxproReferralUrl} slug="fxpro">
+              Visit FxPro ?
+            </ReferralLink>
             <Link className="button outline" href="/cashbacks">
               Cashback eligibility →
             </Link>

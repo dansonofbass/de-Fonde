@@ -154,12 +154,12 @@ export async function Competitions() {
               <EmptyState
                 title={
                   index === 0
-                    ? "No competitions open for entry"
+                    ? "The next challenge awaits."
                     : "More to come"
                 }
               >
                 {index === 0
-                  ? "There are no approved competitions available in your country."
+                  ? "There are currently no competitions open for entry. Stay connected with our community for upcoming announcements."
                   : "Approved upcoming events will appear here with dates, full rules and eligibility."}
               </EmptyState>
             )}

@@ -1,0 +1,392 @@
+{
+  "policies": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "sections": [
+        {
+          "title": "1. About this Privacy Policy",
+          "paragraphs": [
+            "de Føndes respects your privacy. This Privacy Policy explains how we collect, use, retain and protect personal information when you visit defondes.com, subscribe to our newsletter, contact us or interact with our services. It also explains your choices and rights.",
+            "References to “de Føndes”, “we”, “us” and “our” mean [full legal name of operator], trading as de Føndes, located at [business address, country]. We are responsible for the personal data that we determine how and why to process. You may contact us at [verified privacy email address]. Where an authorised representative or data protection contact is required, their details are [insert if applicable]."
+          ]
+        },
+        {
+          "title": "2. Information we collect",
+          "paragraphs": [
+            "Newsletter information. When you request our editorial newsletter, we collect your email address, subscription status, confirmation and consent records, and relevant subscription or unsubscribe timestamps. We use double opt-in, so your subscription is activated only after you confirm your request.",
+            "Communications. If you contact us through email or an official support channel, we may receive your contact details, the contents of your message and any information you choose to provide. Please do not send trading passwords, banking credentials, payment card details, identity documents or unnecessary sensitive information.",
+            "Website and security information. Our hosting and security providers may process technical request data, such as IP addresses, browser information, device information, request times and error or security logs, as needed to deliver, protect and troubleshoot the site. These records are distinct from optional referral measurement.",
+            "Optional referral measurement. If you choose to allow this feature, we record the partner identifier, country code and date to measure an outbound referral. Our referral-measurement record does not store raw IP addresses or browser fingerprints. We do not describe all website activity as anonymous simply because this measurement record is limited.",
+            "Broker information. A broker is responsible for its own onboarding and trading-account processing. We do not operate brokerage accounts, accept client trading deposits, or ask for brokerage login credentials. Do not share your trading-account password or fund-transfer information with us."
+          ]
+        },
+        {
+          "title": "3. Why we use information",
+          "paragraphs": [
+            "We process information to deliver the newsletter you request, maintain subscription and consent records, communicate with you, respond to enquiries, operate and secure the website, investigate misuse, administer lawful services or campaigns where available, and comply with applicable legal obligations.",
+            "Optional referral measurement is used only where you have chosen to enable it. We may use aggregated statistics to assess website performance and interest in our services. We do not use subscription information to make automated decisions about your eligibility for brokerage products."
+          ]
+        },
+        {
+          "title": "4. Grounds for processing",
+          "paragraphs": [
+            "Where applicable data-protection law requires a lawful ground, we rely on your consent for the newsletter and optional referral measurement; the need to respond to a request or provide a requested service where applicable; our legitimate interests in proportionate website security, administration and protection against abuse where permitted; and compliance with legal obligations where required.",
+            "You may withdraw consent at any time. Withdrawal does not affect lawful processing that took place before you withdrew it. Where your email address is needed to deliver the newsletter, not providing it prevents us from sending that newsletter; using the public website does not require newsletter subscription."
+          ]
+        },
+        {
+          "title": "5. Newsletter and email preferences",
+          "paragraphs": [
+            "Our editorial newsletter contains market insights, resources and community news. We send it to subscribers who have confirmed their subscription. Each newsletter provides an unsubscribe mechanism. We may retain a minimal suppression record to avoid contacting you again in error, subject to applicable law.",
+            "Operational messages, such as confirmation or unsubscribe messages and responses to support enquiries, may be sent as necessary. Promotional communications that go beyond the scope of your newsletter consent will only be sent when a valid legal basis and any required separate permission are in place. Consent to the newsletter is not consent to open a trading account or receive all broker marketing."
+          ]
+        },
+        {
+          "title": "6. Cookies and consent preferences",
+          "paragraphs": [
+            "Cookies and similar technologies may be used for essential site functionality, security and storage of your consent preferences. Optional referral measurement is disabled unless you allow it. You may decline it and still use the public website. You may change your choice through [consent settings link or interface].",
+            "Your browser may also allow you to block or remove cookies, although doing so may affect essential functionality. Our current cookie and storage details, including purpose, provider and duration, are available at [cookie details location]. If we introduce non-essential analytics, advertising or tracking technologies, we will update our notice and obtain consent where required before enabling them."
+          ]
+        },
+        {
+          "title": "7. Sharing and third-party providers",
+          "paragraphs": [
+            "We may disclose the minimum information necessary to authorised service providers that host or secure the website, store subscription records, deliver emails or help us respond to support enquiries. Our newsletter records are stored using Supabase, and email delivery is provided through Resend. Our website hosting provider is [confirmed hosting provider]. Other providers, if used, are [list applicable providers and functions].",
+            "Providers acting for us are expected to process information only for the authorised purpose and in accordance with applicable privacy and security obligations. We may also disclose information when required by law, to competent authorities, to protect lawful rights or safety, or as part of a lawful business transfer subject to appropriate safeguards.",
+            "We do not sell newsletter contact lists to third parties. We do not disclose your newsletter address to FxPro merely because you subscribe. Any additional sharing for an approved service or campaign will be explained to you and handled under an appropriate legal basis."
+          ]
+        },
+        {
+          "title": "8. FxPro and external platforms",
+          "paragraphs": [
+            "When you follow a partner link, you leave our website and may be directed to FxPro. FxPro determines its own purposes and means of processing account registration, verification, payment and trading information. Its own privacy notice and conditions apply. Affiliate attribution may occur under the broker’s tracking arrangements and terms. Declining optional measurement on our website does not necessarily disable a broker’s own attribution.",
+            "External platforms, including Telegram and Discord where used, have separate privacy notices and controls. We are not responsible for their independent handling of your information. Public community messages may be visible to other members; do not share confidential information in public channels."
+          ]
+        },
+        {
+          "title": "9. International processing and transfers",
+          "paragraphs": [
+            "Our providers may store or access information in locations outside your country of residence. Where applicable law restricts international transfers, we use the legally required transfer mechanism and safeguards. Information about relevant destinations, applicable safeguards and how to obtain a copy is available from [verified privacy email address]."
+          ]
+        },
+        {
+          "title": "10. Retention",
+          "paragraphs": [
+            "We keep personal information only as long as needed for the purposes described above, to fulfil applicable legal requirements and to resolve legitimate disputes. Retention depends on the type of information, whether you remain subscribed, the duration needed for security or support, and any legal obligations.",
+            "Confirmed newsletter records are kept while the subscription remains active. Unconfirmed requests expire after [confirmed period]. Consent and unsubscribe records are kept for [confirmed period or documented criteria]. Support correspondence, security logs and optional referral measurement are kept according to [documented period or retention criteria for each category]. Data is then deleted, securely anonymised or otherwise disposed of where appropriate."
+          ]
+        },
+        {
+          "title": "11. Security",
+          "paragraphs": [
+            "We apply proportionate technical and organisational measures to reduce the risk of loss, unauthorised access, alteration or disclosure. Access to subscription and support information is limited to authorised personnel and service providers as needed. No online transmission or storage system can be guaranteed completely secure."
+          ]
+        },
+        {
+          "title": "12. Your privacy rights",
+          "paragraphs": [
+            "Depending on the law applicable to you, you may have the right to access your personal information; correct inaccuracies; request deletion or restriction; object to certain processing, including direct marketing; receive a portable copy of data where applicable; withdraw consent; and complain to the competent data-protection authority.",
+            "To exercise a right, contact [verified privacy email address]. We may need proportionate verification to protect your information. We will respond within the applicable legal timeframe and explain any lawful limitations. Where you have a complaint, you may also contact the relevant supervisory authority in your jurisdiction."
+          ]
+        },
+        {
+          "title": "13. Children and age eligibility",
+          "paragraphs": [
+            "Our website and newsletter are intended for adults aged 18 or older, or the higher minimum age required in their jurisdiction. We do not knowingly collect personal information from children. If you believe a child has provided information to us, please contact us so we can take appropriate action."
+          ]
+        },
+        {
+          "title": "14. Updates and contact",
+          "paragraphs": [
+            "We may revise this Privacy Policy when our services, data practices or applicable obligations change. We will publish the updated version with its effective date and notify you or obtain renewed consent when required. For privacy questions or requests, contact [verified privacy email address]."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms & Conditions",
+      "sections": [
+        {
+          "title": "1. About these Terms",
+          "paragraphs": [
+            "These Terms & Conditions govern your use of the de Føndes website, editorial newsletter, market intelligence, community and other services made available by us. They form an agreement between you and [full legal name of operator], trading as de Føndes, located at [business address, country]. Contact: [verified support email address].",
+            "By using our website or services, you agree to these Terms to the extent permitted by law. If you do not agree, please stop using the relevant services. Separate clearly presented terms may apply to specific utilities, campaigns or community features. Our Privacy Policy describes our handling of personal data; any legally required consent is requested separately."
+          ]
+        },
+        {
+          "title": "2. Our role and services",
+          "paragraphs": [
+            "de Føndes is an independent trading community and FxPro partner. Our services may include general market research, educational commentary, newsletters, community resources and trading utilities. We may also provide links to broker services and, where lawfully available and specifically approved, publish partner benefits or community campaign terms.",
+            "We do not act as a broker, execute or arrange trades on your behalf, manage your investments, hold client trading funds, or provide personalised investment advice. Brokerage services are provided by the relevant FxPro entity under its own agreement with you. Nothing on our website establishes an advisory, fiduciary or brokerage relationship with de Føndes."
+          ]
+        },
+        {
+          "title": "3. Eligibility and permitted use",
+          "paragraphs": [
+            "You must be at least 18 years old and have legal capacity to use the services, or meet any higher applicable minimum age. You are responsible for ensuring that your use is lawful in your location. The availability of broker services, offers and trading instruments depends on your residence, the relevant broker entity, local rules and eligibility requirements. Website access does not establish eligibility for any financial product."
+          ]
+        },
+        {
+          "title": "4. Market research and trading decisions",
+          "paragraphs": [
+            "All analysis, forecasts, educational examples, chart annotations, trading ideas and community discussion are provided for general informational and educational purposes. They are not personalised financial advice, an offer or instruction to transact, or a guarantee of performance. Content may contain assumptions, opinions and projections that can prove inaccurate.",
+            "You must conduct independent research, evaluate information in the context of your own strategy and circumstances, and apply appropriate risk management. You are responsible for all trading and investment decisions, including whether to trade at all. Consider obtaining independent professional advice where appropriate. See our Risk Disclosure."
+          ]
+        },
+        {
+          "title": "5. Availability and accuracy",
+          "paragraphs": [
+            "We aim to provide useful, timely information, but prices, market commentary, economic releases and third-party information may be delayed, revised, incomplete or incorrect. Services may be interrupted by maintenance, technical problems or circumstances outside our control. We may update, correct, remove or discontinue content or features, subject to applicable law and any commitments already made to you."
+          ]
+        },
+        {
+          "title": "6. Partner links and third-party services",
+          "paragraphs": [
+            "We may provide links to FxPro and other external websites where appropriate. We may receive partner compensation for qualifying referrals or associated activity. Our Affiliate Disclosure explains this relationship. Links and partner status do not guarantee that a service is suitable for you.",
+            "When you use a third-party service, its own agreements, fees, market conditions, privacy practices and eligibility rules apply. Any account opening, verification, trading, funding, withdrawal or execution dispute with FxPro must be directed to the relevant FxPro entity through its official support or complaints procedure. We do not control such activities."
+          ]
+        },
+        {
+          "title": "7. Benefits, rewards and competitions",
+          "paragraphs": [
+            "No registration cashback, cash reward, trading benefit, prize or competition is guaranteed simply by visiting this website, subscribing to the newsletter, joining the community or following a partner link. Any such programme will be offered only where lawful, contractually permitted and appropriately approved, under separately published rules covering eligibility, qualifying activity, calculation, verification, dates, redemption or payment arrangements, restrictions and complaints.",
+            "Do not trade, increase leverage, deposit more money or increase trading volume merely to qualify for a benefit or competition. Any benefit does not protect you against financial loss. The specific terms displayed for an approved programme apply alongside these Terms. Unavailable or unapproved programmes are not offers."
+          ]
+        },
+        {
+          "title": "8. Trading utilities and digital products",
+          "paragraphs": [
+            "Any utilities, indicators, calculators, software or other digital tools made available are designed to assist users with research, analysis or trading-related calculations. They are not substitutes for independent analysis or risk controls. Calculations may be limited by the input data, broker specifications, platform configuration and market conditions.",
+            "You must check compatibility, calculations, outputs and relevant limitations before relying on a tool and test it in an appropriate non-live environment where possible. Third-party platform rules and software licence conditions apply. Where we sell a digital product, its specific licence, supported platforms, price, delivery method, support and applicable cancellation or refund conditions will be disclosed before purchase. Mandatory consumer rights remain unaffected."
+          ]
+        },
+        {
+          "title": "9. Intellectual property and use of content",
+          "paragraphs": [
+            "Unless stated otherwise, original de Føndes branding, text, graphics, research, software and other content are owned by us or licensed to us. You may access the site and use publicly available information for personal, lawful purposes. You may not reproduce or redistribute substantial content, sell or sublicence our products, remove attribution, reverse engineer software except where permitted by law, or exploit our trademarks without appropriate permission.",
+            "Third-party names, marks, market data and materials belong to their respective rights holders. Their presence does not transfer ownership to de Føndes or to users. Rights expressly granted by a separate licence or applicable law remain unaffected."
+          ]
+        },
+        {
+          "title": "10. Community standards",
+          "paragraphs": [
+            "If you participate in our community, you must respect other members and applicable community rules. Do not harass others, publish misleading claims, impersonate staff, solicit confidential information, distribute unlawful material, promote scams, flood channels with spam, or share other people’s private data without permission.",
+            "Participants remain responsible for their own contributions. Community discussion is not verified investment advice. We may moderate content and restrict or suspend access when reasonably necessary to address abuse, security risks or violations, subject to applicable law."
+          ]
+        },
+        {
+          "title": "11. Security and responsible use",
+          "paragraphs": [
+            "You must not attempt unauthorised access, circumvent security or eligibility restrictions, interfere with the website, distribute malicious code, or misuse personal information. Use only our verified channels. We will not request your trading password, one-time authentication codes or control of your brokerage funds. Report suspected fraud or impersonation to our official support."
+          ]
+        },
+        {
+          "title": "12. No guarantees and limitation of liability",
+          "paragraphs": [
+            "We provide general content and tools with reasonable care, but do not warrant that they will always be accurate, complete, uninterrupted or suitable for your particular circumstances. No outcome, return, profit or avoidance of loss is guaranteed.",
+            "To the extent permitted by law, de Føndes is not responsible for losses arising from your own trading decisions, market movements, third-party brokerage services or reliance on information outside its intended purpose. We do not exclude or limit liability for fraud, wilful misconduct, or any liability or consumer right that cannot lawfully be excluded or limited. Nothing in these Terms diminishes any mandatory statutory protections."
+          ]
+        },
+        {
+          "title": "13. Suspension and changes",
+          "paragraphs": [
+            "We may suspend access, restrict specific features or revise these Terms to address legal, security, operational or service changes. Material changes will be communicated as required by law. We will not retroactively remove accrued statutory rights or existing commitments where prohibited. The posted effective date identifies the current version."
+          ]
+        },
+        {
+          "title": "14. Complaints, governing law and disputes",
+          "paragraphs": [
+            "For questions or complaints about de Føndes, contact [verified support email address] with a description of the issue. We will review your request in accordance with applicable law. Complaints about brokerage transactions or broker accounts should be addressed to the relevant broker entity.",
+            "These Terms are governed by the laws of [confirmed governing jurisdiction]. Disputes may be brought before [confirmed competent courts or other lawful dispute process], subject to mandatory consumer protections, jurisdictional rights and any applicable alternative dispute resolution requirements. Nothing in these Terms restricts any right to seek assistance from a competent authority."
+          ]
+        },
+        {
+          "title": "15. General provisions and contact",
+          "paragraphs": [
+            "If any provision is found unenforceable, the remaining provisions continue to apply to the extent legally possible. Failure to enforce a provision does not constitute a waiver. For questions about these Terms or the services offered by de Føndes, contact [verified support email address]."
+          ]
+        }
+      ]
+    },
+    "affiliate-disclosure": {
+      "title": "Affiliate Disclosure",
+      "sections": [
+        {
+          "title": "1. Our relationship with FxPro",
+          "paragraphs": [
+            "de Føndes is an independent FxPro partner. Through our commercial partnership, we may provide information about FxPro and direct interested users to the broker through approved partner links. We operate separately from the brokerage and do not represent ourselves as FxPro or as the entity providing its regulated financial services."
+          ]
+        },
+        {
+          "title": "2. How we may be compensated",
+          "paragraphs": [
+            "When a user follows an eligible partner link and completes qualifying activity under the applicable partner arrangement, de Føndes may receive compensation, which may be established by reference to referrals or trading-related revenue or activity. The relevant agreement determines the actual calculation and conditions.",
+            "We do not charge a separate fee merely for clicking an affiliate link. The broker’s standard or applicable account fees, spreads, commissions, financing charges and other costs remain subject to its own terms. Users should review the broker’s fees independently before entering an agreement."
+          ]
+        },
+        {
+          "title": "3. Potential conflicts of interest",
+          "paragraphs": [
+            "Our commercial relationship creates a financial incentive to introduce users to FxPro and, where compensation is linked to trading activity, there may be an incentive related to that activity. You should take this relationship into account when evaluating broker-related content, links or promotions.",
+            "Our aim is to present information clearly and avoid misleading representations. Partner compensation does not constitute proof that a brokerage service is suitable for you or that any trade will be profitable. We encourage readers to compare providers and verify all information independently."
+          ]
+        },
+        {
+          "title": "4. Your relationship with FxPro",
+          "paragraphs": [
+            "If you choose to register through a partner link, your brokerage relationship is directly with the relevant FxPro legal entity. That entity manages account approval, identity verification, client funds, order execution, trading conditions, withdrawals, complaints and regulatory obligations in accordance with its own rules. We do not perform these functions or guarantee account acceptance."
+          ]
+        },
+        {
+          "title": "5. Cashback, benefits and promotions",
+          "paragraphs": [
+            "Any cashback, rebate, reward or competition that may be made available must be permitted by applicable law and the relevant partnership arrangements, specifically approved and subject to separate published programme terms. Registration cashback is not offered. A referral link alone does not create an entitlement to a payment or reward.",
+            "Where a programme is available, eligibility, qualifying trading activity, calculation, time periods and payment conditions will be explained in its specific rules. No programme makes trading risk-free. Do not increase your trading activity or take greater risks to qualify for a reward. Benefits and promotions may be restricted or unavailable in certain jurisdictions."
+          ]
+        },
+        {
+          "title": "6. Freedom of choice",
+          "paragraphs": [
+            "You are under no obligation to use a de Føndes partner link, open an account or trade with FxPro. You can visit a brokerage provider directly and determine independently whether its products, terms, regulatory status and costs are appropriate for you. Partner-related information is not personalised financial advice."
+          ]
+        },
+        {
+          "title": "7. Attribution and privacy",
+          "paragraphs": [
+            "Partner links may include a referral identifier to allow the relevant provider to attribute qualifying activity. The broker operates its own attribution systems and privacy processes. Our optional website referral measurement is described in our Privacy Policy. We do not need your broker login credentials or control of your account to operate a partner link."
+          ]
+        },
+        {
+          "title": "8. Transparency, updates and contact",
+          "paragraphs": [
+            "We will identify commercially relevant partner links and disclose material commercial relationships so users can make informed decisions. We may update this disclosure if compensation arrangements, partner relationships or applicable requirements change. For questions, contact [verified support email address].",
+            "Please read our Risk Disclosure and the relevant broker’s official legal documentation before considering a brokerage product."
+          ]
+        }
+      ]
+    },
+    "risk-disclosure": {
+      "title": "Risk Disclosure",
+      "sections": [
+        {
+          "title": "1. General risk warning",
+          "paragraphs": [
+            "Trading financial markets involves substantial risk and may not be suitable for every person. Leveraged products, including contracts for difference (CFDs), are complex and can cause losses to accumulate rapidly. You may lose your entire invested capital. Whether losses could exceed your account funds depends on the product, client classification and protective rules applicable to your account.",
+            "Before you decide whether to trade, ensure that you understand the products, their costs and risks, and whether you can afford the potential financial loss. Do not use money needed for essential living expenses or money you cannot afford to lose. Trading should never be treated as a guaranteed source of income."
+          ]
+        },
+        {
+          "title": "2. Leverage, margin and liquidation",
+          "paragraphs": [
+            "Leverage permits exposure to a position larger than your initial margin. It magnifies both favourable and adverse price changes. Relatively small adverse market movements can lead to substantial losses, reduced available margin and forced liquidation of positions. Margin requirements may change and positions may be closed without an opportunity for you to add funds.",
+            "Negative-balance protection and other protections depend on the broker entity, legal framework and client classification. Confirm the protections that apply to your account rather than assuming they are universal."
+          ]
+        },
+        {
+          "title": "3. Volatility, liquidity and execution",
+          "paragraphs": [
+            "Prices may move sharply in response to economic news, unexpected events, changes in market sentiment or low liquidity. During volatile conditions or market gaps, spreads may widen, orders may be delayed, rejected or executed at a different price from the one requested. Ordinary stop-loss orders may not guarantee an exact execution price."
+          ]
+        },
+        {
+          "title": "4. Trading costs and product risks",
+          "paragraphs": [
+            "Trading costs may include spreads, commissions, overnight financing, currency conversion and other charges. These can materially affect profitability and may accumulate over time. CFD trading generally provides exposure to price movements without ownership of the underlying asset. Product terms, pricing and trading hours vary.",
+            "Currency, interest-rate, commodity, equity-index and other market risks may affect different instruments in different ways. Positions that appear diversified can become correlated during adverse market conditions and result in concentrated losses."
+          ]
+        },
+        {
+          "title": "5. Counterparty and operational risks",
+          "paragraphs": [
+            "Your brokerage relationship carries risks associated with execution, counterparty performance, technology, connectivity and applicable protections. Platform interruptions, outages, incorrect data feeds and technical failures may affect your ability to place, modify or close positions. The availability and scope of compensation schemes or client asset protections vary by jurisdiction and account provider."
+          ]
+        },
+        {
+          "title": "6. Research, forecasts and trading ideas",
+          "paragraphs": [
+            "Market analysis provided by de Føndes includes general market commentary, research, educational examples, forecasts and trading ideas. It is intended for informational and educational purposes only, not personalised investment advice, a direct instruction to transact or a guarantee of results.",
+            "Analysis reflects information, assumptions and opinions available at the time it was prepared. Markets may behave differently from any projected scenario. Opinions and technical levels may change without notice. Past performance and hypothetical, backtested or simulated outcomes are not reliable indicators of future results. Historical examples may not account for actual execution conditions or costs."
+          ]
+        },
+        {
+          "title": "7. Independent research and risk management",
+          "paragraphs": [
+            "You are responsible for evaluating every trade independently and determining whether it fits your knowledge, experience, financial circumstances, objectives and risk tolerance. Do not copy a trading idea or enter a position solely because it appears in our content or community.",
+            "A considered trading plan should address strategy, entry and exit criteria, position sizing, total account exposure, leverage and acceptable potential losses. Review margin requirements and costs, account for gaps and slippage, and test assumptions before relying on a strategy. Risk-management tools may reduce some risks but cannot eliminate them. Consider independent advice from a qualified professional where appropriate."
+          ]
+        },
+        {
+          "title": "8. Trading utilities and third-party content",
+          "paragraphs": [
+            "Indicators, calculators and other trading utilities are support tools. Their calculations and outputs may be incorrect, delayed or affected by settings, data and broker-specific instrument definitions. Verify all outputs independently. No tool, signal, research report, automated method or community opinion can ensure a profitable trade or prevent loss."
+          ]
+        },
+        {
+          "title": "9. Partner benefits and incentives",
+          "paragraphs": [
+            "de Føndes is an independent FxPro partner and may receive compensation through qualifying referrals or trading-related activity. Any available cashback or reward does not remove financial risk and must never be treated as a reason to trade beyond your own strategy or risk limits. Read our Affiliate Disclosure for details."
+          ]
+        },
+        {
+          "title": "10. Broker-specific warnings and jurisdiction restrictions",
+          "paragraphs": [
+            "Trading products are supplied by the relevant broker entity and are subject to its legal documentation, client agreement, risk warnings and jurisdictional restrictions. Rules, protections, products and services may differ depending on your country and account classification. Consult the applicable broker documents before opening an account or trading.",
+            "[Insert the applicable FxPro-approved risk warning, including the current percentage of loss-making retail CFD accounts wherever required; configure the relevant entity, jurisdiction and effective/review dates.]"
+          ]
+        },
+        {
+          "title": "11. Responsibility and further information",
+          "paragraphs": [
+            "You are responsible for your trading decisions and outcomes. de Føndes is not a broker, takes no custody of client trading funds and does not execute trades. We encourage informed decisions, independent research and disciplined risk management rather than trading based solely on expectations of returns.",
+            "For general enquiries about this disclosure, contact [verified support email address]. For broker-specific product or account questions, contact the relevant FxPro entity through its official channels."
+          ]
+        }
+      ]
+    }
+  },
+  "market": [
+    "All market analysis, research, trading ideas, forecasts and commentary provided by de Føndes are intended solely for informational and educational purposes and do not constitute financial or personalised investment advice.",
+    "Traders should conduct their own independent research, follow a well-defined trading strategy and apply appropriate risk management before making any trading decision. Market conditions can change rapidly, and no analysis or trading strategy guarantees profitable results.",
+    "You are solely responsible for your trading decisions and their outcomes. Past performance is not a reliable indicator of future results. Your capital is at risk.",
+    "Read our full Risk Disclosure for further information."
+  ],
+  "partner": "Partner disclosure: de Føndes is an independent FxPro partner and may receive compensation for qualifying referrals or activity through its partner links. This creates a potential conflict of interest. Read our Affiliate Disclosure.",
+  "footer": "de Føndes is an independent FxPro partner and trading community, not a brokerage or investment adviser. We may receive compensation through partner links. Our market intelligence is for informational and educational purposes only. Trading leveraged products involves significant risk of loss. Your capital is at risk. Past performance is not a reliable indicator of future results. Read our Affiliate Disclosure and Risk Disclosure.",
+  "cashback": [
+    "de Føndes Website Copy: Trading Cashbacks",
+    "1. /cashbacks — Draft content; programme unavailable pending approval.",
+    "Make More of Your Trading Journey.",
+    "Access trading cost rebates through our partnership with FxPro, designed to return a portion of eligible trading costs to qualifying de Føndes clients.",
+    "Proposed cashback rate: 19%. Of eligible spreads and commissions.",
+    "Monthly eligibility: USD 5,000. Notional trading volume.",
+    "No minimum deposit requirement under the proposed de Føndes cashback programme. Subject to approval, eligibility and regional availability.",
+    "How it works",
+    "1. Register through de Føndes. Open an eligible FxPro trading account through our official partner link.",
+    "2. Meet the eligibility requirements. Qualify according to the published cashback programme conditions.",
+    "3. Contact our support team. Open a support ticket through our official community to request an eligibility review.",
+    "4. Receive your cashback. Once verified, eligible cashback is calculated and processed in accordance with the programme’s payment terms.",
+    "Frequently asked questions",
+    "What is trading cashback? Trading cashback is a rebate calculated on eligible trading costs, such as spreads and commissions. It is not calculated on trading profits or deposits.",
+    "Is there a minimum deposit requirement? de Føndes does not impose an additional minimum deposit requirement under its proposed programme. FxPro’s own account conditions may apply.",
+    "What does notional trading volume mean? It refers to the total monetary value represented by trading positions, rather than the amount deposited or the margin required to open them.",
+    "How do I receive my cashback? Contact the de Føndes support team through the official community. Our team will explain the eligibility verification and payment process.",
+    "Cashback disclaimer",
+    "Cashback is subject to programme availability, eligibility requirements, applicable restrictions and approved terms. Cashback does not eliminate trading risk. Traders should never increase their trading volume or risk exposure solely to qualify for cashback."
+  ],
+  "competitions": [
+    "/competitions",
+    "Challenge Yourself. Go Beyond Trading.",
+    "Discover a different side of trading through community competitions, market challenges and exclusive events designed to celebrate knowledge, discipline and achievement.",
+    "Discover our events",
+    "Trading Competitions. Demonstrate your trading knowledge, strategy and discipline through structured competitions.",
+    "Market Predictions. Put your market knowledge to the test through community forecasting challenges.",
+    "Community Rewards. Participate in community events and discover opportunities to receive exclusive rewards.",
+    "Achievements. Celebrate your milestones, knowledge and contributions within the de Føndes community.",
+    "Active competitions",
+    "The next challenge awaits. There are currently no competitions open for entry. Stay connected with our community for upcoming announcements.",
+    "Upcoming events",
+    "New competitions and community events will be announced through our official community channels, together with participation requirements, prizes, schedules and rules.",
+    "Competition disclaimer",
+    "All competitions, challenges and rewards are subject to their respective rules, eligibility requirements and regional availability. Participation should never encourage excessive trading, irresponsible risk-taking or deviation from an established trading strategy."
+  ]
+}

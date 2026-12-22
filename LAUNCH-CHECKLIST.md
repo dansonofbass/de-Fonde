@@ -77,3 +77,5 @@ The current authorization covers GitHub push and a protected testing deployment 
 - [ ] Explicitly approve all-deployment Vercel Authentication for this project; current canonical alias is public under its existing protection rule. Automatic approval review rejected changing the rule without that approval.
 - [ ] Verify the real hosted Turnstile challenge in a human browser.
 - [ ] Revoke the chat-exposed personal access token and rotate any other exposed private credentials before unrestricted access.
+
+Content/policy update: see docs/CONTENT-POLICY-UPDATE.md for unresolved operator, mailbox, provider, retention and commercial approval requirements. Policies remain drafts; do not enable launch flags.

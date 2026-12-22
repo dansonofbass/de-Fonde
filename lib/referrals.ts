@@ -77,6 +77,7 @@ export async function approvedCampaigns() {
   ]);
   const result: ContentRecord[] = [];
   for (const row of rows) {
+    if (["draft", "completed", "cancelled"].includes(String(row.data.eventStatus))) continue;
     const a = approvalSchema.safeParse(row.data.approval);
     const warning = warnings.find((w) => w.slug === row.data.warningSlug);
     const w = warningSchema.safeParse(warning?.data);

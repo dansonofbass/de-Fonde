@@ -1,3 +1,4 @@
+import { DocumentLegalPage } from "@/components/document-update";
 import { TelegramLink } from "@/components/telegram-link";
 import Image from "next/image";
 import Link from "next/link";
@@ -84,24 +85,7 @@ export default async function Page({
   );
   if (serviceSlug) return <ServiceDetail slug={serviceSlug} />;
   const l = legal[slug as LegalKey];
-  if (l)
-    return (
-      <article className="legal-page">
-        <p className="eyebrow">Transparency matters</p>
-        <h1>{l.title}</h1>
-        <div className="legal-notice">
-          Legal draft · Pending operator details and professional review. Not
-          approved for production publication.
-        </div>
-        {l.sections.map(([title, text]) => (
-          <section key={title}>
-            <h2>{title}</h2>
-            <p>{text}</p>
-          </section>
-        ))}
-        <p className="muted">Policy version: 2026-12-09-draft</p>
-      </article>
-    );
+  if (l) return <DocumentLegalPage slug={slug} />;
   const p = pages[slug];
   if (!p) notFound();
   return (

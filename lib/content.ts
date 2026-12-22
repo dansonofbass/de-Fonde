@@ -72,6 +72,13 @@ const dataSchemas = {
       .optional(),
   }),
   competitions: z.object({
+    category: z.enum(["trading", "predictions", "community", "achievements"]).optional(),
+    eventStatus: z.enum(["draft", "upcoming", "active", "completed", "cancelled"]).optional(),
+    registrationStatus: z.enum(["closed", "upcoming", "open"]).optional(),
+    registrationStarts: z.iso.datetime().optional(),
+    registrationEnds: z.iso.datetime().optional(),
+    schedule: z.string().max(6000).optional(),
+    announcementUrl: z.url().refine(v => v.startsWith("https://")).optional(),
     prizes: z.array(z.string().max(500)).max(20).optional(),
     approval: approvalSchema,
     warningSlug: z.string().min(1),
@@ -92,6 +99,20 @@ const dataSchemas = {
     linkLabel: z.string().max(50),
   }),
   site_settings: z.object({
+    legalDetails: z.record(z.string(), z.string().max(3000)).optional(),
+    cashbackProgramme: z.object({
+      status: z.enum(["draft", "unavailable", "approved", "expired"]),
+      percentage: z.number().min(0).max(100),
+      monthlyNotionalVolume: z.number().nonnegative(),
+      eligibleCosts: z.array(z.string()),
+      eligibleInstruments: z.array(z.string()),
+      depositConditions: z.string(),
+      calculationMethod: z.string(),
+      eligibilityVerification: z.string(),
+      paymentTerms: z.string(),
+      rules: z.string(),
+      approval: approvalSchema.optional(),
+    }).optional(),
     url: z
       .url()
       .refine((v) => v.startsWith("https://"))
