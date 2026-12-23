@@ -17,7 +17,11 @@ vi.mock("@/lib/db", () => ({
     from: () => ({ update: () => ({ eq: mocks.update }) }),
   }),
 }));
-vi.mock("@/lib/mail", () => ({ sendVerification: mocks.send }));
+vi.mock("@/lib/mail", async (original) => ({
+  ...(await original<typeof import("../lib/mail")>()),
+  sendVerification: mocks.send,
+}));
+vi.mock("@/lib/newsletter-delivery", () => ({ recordDelivery: vi.fn() }));
 vi.mock("@/lib/security", async (original) => {
   const actual = await original<typeof import("../lib/security")>();
   return { ...actual, rateLimit: mocks.rate, verifyBot: mocks.bot };
@@ -44,7 +48,7 @@ beforeEach(() => {
   mocks.rate.mockResolvedValue(true);
   mocks.bot.mockResolvedValue(true);
   mocks.rpc.mockResolvedValue({ data: "subscriber-id", error: null });
-  mocks.send.mockResolvedValue(undefined);
+  mocks.send.mockResolvedValue({ id: "provider-test-id" });
   mocks.update.mockResolvedValue({ error: null });
 });
 describe("subscription HTTP boundary", () => {
@@ -86,7 +90,7 @@ describe("subscription HTTP boundary", () => {
     mocks.send.mockRejectedValueOnce(new Error("provider unavailable"));
     const result = await POST(request(valid));
     expect(result.status).toBe(200);
-    expect(mocks.rpc.mock.calls[1][0]).toBe("fail_delivery");
+    expect(mocks.rpc.mock.calls[2][0]).toBe("fail_delivery");
     expect((await result.json()).message).toContain(
       "If this address is eligible",
     );

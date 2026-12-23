@@ -116,7 +116,8 @@ test("missing configuration fails closed", async ({ page, request }) => {
   await expect(
     page.getByRole("button", { name: "Subscribe", exact: true }),
   ).toBeDisabled();
-  await expect(page.getByRole("checkbox")).not.toBeChecked();
+  await expect(page.getByRole("checkbox").first()).not.toBeChecked();
+  await expect(page.getByRole("checkbox").nth(1)).not.toBeChecked();
   await page.goto("/partners");
   expect(await page.getByRole("link", { name: /Open an/ }).count()).toBe(0);
   await page.goto("/admin");

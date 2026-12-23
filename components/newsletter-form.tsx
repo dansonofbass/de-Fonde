@@ -65,6 +65,7 @@ export function NewsletterForm({ enabled = false }: { enabled?: boolean }) {
             body: JSON.stringify({
               email: data.get("email"),
               consent: data.get("consent") === "on",
+              resubscribe: data.get("resubscribe") === "on",
               token,
             }),
           });
@@ -106,6 +107,12 @@ export function NewsletterForm({ enabled = false }: { enabled?: boolean }) {
         <span>
           I agree to receive the editorial newsletter. Read our{" "}
           <Link href="/privacy">Privacy Policy</Link>.
+        </span>
+      </label>
+      <label className="consent">
+        <input type="checkbox" name="resubscribe" />
+        <span>
+          If I previously unsubscribed, send me a new confirmation to rejoin.
         </span>
       </label>
       {enabled ? (

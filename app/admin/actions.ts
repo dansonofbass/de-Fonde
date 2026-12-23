@@ -4,6 +4,103 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { z } from "zod";
 import { db, requireAdmin } from "@/lib/db";
 import { tables, parseRecord, type ContentTable } from "@/lib/content";
+import { deliverWelcomeHash, recordDelivery } from "@/lib/newsletter-delivery";
+import { sendVerification, MailError } from "@/lib/mail";
+import { hashToken, newToken, rateLimit } from "@/lib/security";
+import { newsletterAllowed } from "@/lib/newsletter-policy";
+export async function retryWelcome(form: FormData) {
+  const user = await requireAdmin();
+  const key = z
+    .string()
+    .regex(/^welcome-[0-9a-f-]{36}$/)
+    .parse(form.get("key"));
+  if (!(await rateLimit(`admin-newsletter:${user.id}`, 5, 600)))
+    throw new Error("Please wait before retrying");
+  const { data, error } = await db()
+    .from("newsletter_deliveries")
+    .select("token_hash")
+    .eq("key", key)
+    .eq("kind", "welcome")
+    .single();
+  if (error) throw new Error("Delivery unavailable");
+  await deliverWelcomeHash(data.token_hash);
+  await db()
+    .from("audit_logs")
+    .insert({
+      actor: user.id,
+      action: "retry_welcome",
+      resource: "newsletter_deliveries",
+      resource_id: key,
+    });
+  revalidatePath("/admin/newsletter");
+}
+export async function retryConfirmation(form: FormData) {
+  const user = await requireAdmin();
+  const key = z
+    .string()
+    .regex(/^verify-[a-f0-9]{64}$/)
+    .parse(form.get("key"));
+  if (!(await rateLimit(`admin-newsletter:${user.id}`, 5, 600)))
+    throw new Error("Please wait before retrying");
+  const client = db();
+  const delivery = await client
+    .from("newsletter_deliveries")
+    .select("subscriber_id")
+    .eq("key", key)
+    .eq("kind", "confirmation")
+    .single();
+  if (delivery.error) throw new Error("Delivery unavailable");
+  const subscriber = await client
+    .from("subscribers")
+    .select("email,status,suppressed_at")
+    .eq("id", delivery.data.subscriber_id)
+    .single();
+  if (
+    subscriber.error ||
+    subscriber.data.status !== "pending" ||
+    subscriber.data.suppressed_at ||
+    !newsletterAllowed(subscriber.data.email)
+  )
+    throw new Error("Subscriber is not eligible");
+  const token = newToken(),
+    leave = newToken(),
+    hash = hashToken(token);
+  const request = await client.rpc("request_subscription", {
+    address: subscriber.data.email,
+    verify_hash: hash,
+    unsubscribe_hash: hashToken(leave),
+    policy: "admin-retry-existing-consent",
+  });
+  if (request.error || !request.data)
+    throw new Error("Retry is not eligible yet");
+  const started = await client.rpc("start_newsletter_delivery", {
+    verify_hash: hash,
+  });
+  if (started.error) throw new Error("Delivery audit unavailable");
+  let result;
+  try {
+    result = await sendVerification(subscriber.data.email, token, leave, hash);
+  } catch (error) {
+    await recordDelivery(`verify-${hash}`, error);
+    if (!(error instanceof MailError && error.uncertain))
+      await client.rpc("fail_delivery", { token_hash: hash });
+    throw new Error("Email delivery unavailable");
+  }
+  await recordDelivery(`verify-${hash}`, result);
+  await client
+    .from("newsletter_tokens")
+    .update({ delivered: true })
+    .eq("hash", hash);
+  await client
+    .from("audit_logs")
+    .insert({
+      actor: user.id,
+      action: "retry_confirmation",
+      resource: "newsletter_deliveries",
+      resource_id: key,
+    });
+  revalidatePath("/admin/newsletter");
+}
 export async function saveRecord(form: FormData) {
   const user = await requireAdmin();
   const table = z.enum(tables).parse(form.get("table"));

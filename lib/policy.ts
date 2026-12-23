@@ -3,6 +3,7 @@ export const emailSchema = z.string().trim().toLowerCase().email().max(254);
 export const subscriptionSchema = z.object({
   email: emailSchema,
   consent: z.literal(true),
+  resubscribe: z.boolean().optional(),
   token: z.string().min(1).max(2048),
 });
 export type Approval = {

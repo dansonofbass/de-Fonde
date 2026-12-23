@@ -15,3 +15,8 @@ playwright-report/
 defonde-vercel.env
 credentials/
 .next-e2e/
+/backups/
+/snapshots/
+*.dump
+*.backup
+*.sql.bak

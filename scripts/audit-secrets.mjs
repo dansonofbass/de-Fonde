@@ -4,8 +4,15 @@ import { parseEnv } from "node:util";
 const privateNames =
   /SECRET|PASSWORD|ACCESS_TOKEN|RESEND_API_KEY|SERVICE_ROLE_KEY/;
 const values = [];
+// Cloudflare's documented local test secrets are public fixtures, not credentials.
+const publicTurnstileFixtures = new Set([
+  "1x0000000000000000000000000000000AA",
+  "2x0000000000000000000000000000000AA",
+  "3x0000000000000000000000000000000AA",
+]);
 for (const path of [
   "defonde-vercel.env",
+  ".env.local",
   ".env.setup.local",
   ".env.admin.local",
 ])
@@ -13,7 +20,11 @@ for (const path of [
     for (const [name, value] of Object.entries(
       parseEnv(fs.readFileSync(path, "utf8")),
     ))
-      if (privateNames.test(name) && value.length >= 8)
+      if (
+        privateNames.test(name) &&
+        value.length >= 8 &&
+        !(name === "TURNSTILE_SECRET_KEY" && publicTurnstileFixtures.has(value))
+      )
         values.push({ name, value });
 const files = [
   ...new Set(

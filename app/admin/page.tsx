@@ -158,6 +158,9 @@ export default async function Admin({
         <Link prefetch={false} href="/admin/preview">
           Private design preview
         </Link>
+        <Link prefetch={false} href="/admin/newsletter">
+          Email delivery
+        </Link>
       </nav>
       {params.message && (
         <p className="admin-alert" role="status">
@@ -281,6 +284,8 @@ export default async function Admin({
                       <th>Email</th>
                       <th>Status</th>
                       <th>Created</th>
+                      <th>Last confirmed</th>
+                      <th>Updated</th>
                       <th>Manage</th>
                     </tr>
                   </thead>
@@ -290,6 +295,8 @@ export default async function Admin({
                         <td>{String(r.email)}</td>
                         <td>{String(r.status)}</td>
                         <td>{String(r.created_at).slice(0, 10)}</td>
+                        <td>{String(r.verified_at || "—")}</td>
+                        <td>{String(r.updated_at)}</td>
                         <td>
                           {r.status !== "unsubscribed" && (
                             <form action={suppressSubscriber}>

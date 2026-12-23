@@ -10,8 +10,9 @@ import {
   newToken,
   hashToken,
 } from "@/lib/security";
-import { sendVerification } from "@/lib/mail";
+import { MailError, sendVerification } from "@/lib/mail";
 import { newsletterAllowed } from "@/lib/newsletter-policy";
+import { recordDelivery } from "@/lib/newsletter-delivery";
 const generic =
   "If this address is eligible, you will receive an email to confirm your subscription. Please check your inbox.";
 export async function POST(req: Request) {
@@ -62,29 +63,44 @@ export async function POST(req: Request) {
     const token = newToken(),
       unsubscribe = newToken();
     const client = db();
-    const { data, error } = await client.rpc("request_subscription", {
-      address: input.data.email,
-      verify_hash: hashToken(token),
-      unsubscribe_hash: hashToken(unsubscribe),
-      policy: "2026-12-09-draft",
-    });
+    const { data, error } = await client.rpc(
+      input.data.resubscribe
+        ? "request_resubscription"
+        : "request_subscription",
+      {
+        address: input.data.email,
+        verify_hash: hashToken(token),
+        unsubscribe_hash: hashToken(unsubscribe),
+        policy: "2026-12-09-draft",
+      },
+    );
     if (error) throw error;
     if (data) {
+      const key = `verify-${hashToken(token)}`;
+      const started = await client.rpc("start_newsletter_delivery", {
+        verify_hash: hashToken(token),
+      });
+      if (started.error) throw new Error("Delivery audit unavailable");
+      let result: { id: string };
       try {
-        await sendVerification(
+        result = await sendVerification(
           input.data.email,
           token,
           unsubscribe,
           hashToken(token),
         );
-        await client
-          .from("newsletter_tokens")
-          .update({ delivered: true })
-          .eq("hash", hashToken(token));
-      } catch {
-        await client.rpc("fail_delivery", { token_hash: hashToken(token) });
+      } catch (error) {
+        await recordDelivery(key, error);
+        if (!(error instanceof MailError && error.uncertain))
+          await client.rpc("fail_delivery", { token_hash: hashToken(token) });
         return NextResponse.json({ message: generic });
       }
+      await recordDelivery(key, result);
+      const marked = await client
+        .from("newsletter_tokens")
+        .update({ delivered: true })
+        .eq("hash", hashToken(token));
+      if (marked.error) throw new Error("Delivery audit unavailable");
     }
     return NextResponse.json({ message: generic });
   } catch {

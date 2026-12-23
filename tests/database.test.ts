@@ -37,6 +37,41 @@ afterAll(async () => {
   await pg.close();
 });
 describe("PostgreSQL newsletter lifecycle", () => {
+  it("requires fresh explicit rejoin and preserves unsubscribe history", async () => {
+    const id = await request(
+      "rejoin@example.com",
+      "7".repeat(64),
+      "8".repeat(64),
+    );
+    await verify("7".repeat(64));
+    await pg.query("select unsubscribe_subscription($1)", ["8".repeat(64)]);
+    expect(
+      await request("rejoin@example.com", "9".repeat(64), "0".repeat(64)),
+    ).toBeNull();
+    const rejoin = await pg.query<{ id: string }>(
+      "select request_resubscription($1,$2,$3,'fresh-explicit-consent') as id",
+      ["rejoin@example.com", "9".repeat(64), "0".repeat(64)],
+    );
+    expect(rejoin.rows[0].id).toBe(id);
+    expect(await verify("9".repeat(64))).toBe(true);
+    const history = await pg.query<{ granted: boolean }>(
+      "select granted from consent_records where subscriber_id=$1 order by created_at",
+      [id],
+    );
+    expect(history.rows.map((r) => r.granted)).toEqual([true, false, true]);
+    const claim = () =>
+      pg.query("select * from claim_newsletter_welcome($1,$2)", [
+        "9".repeat(64),
+        "f1".repeat(32),
+      ]);
+    expect((await claim()).rows).toHaveLength(1);
+    expect((await claim()).rows).toHaveLength(0);
+    await pg.query(
+      "select record_newsletter_delivery($1,'accepted','provider-id',null)",
+      [`welcome-${id}`],
+    );
+    expect((await claim()).rows).toHaveLength(0);
+  });
   it("normalizes unique subscribers and records consent", async () => {
     const id = await request("first@example.com");
     expect(id).toBeTruthy();
@@ -133,7 +168,43 @@ describe("PostgreSQL newsletter lifecycle", () => {
     await expect(pg.query("select verify_subscription('x')")).rejects.toThrow(
       /permission denied/,
     );
+    await expect(
+      pg.query("select * from newsletter_deliveries"),
+    ).rejects.toThrow(/permission denied/);
+    await expect(
+      pg.query("select * from claim_newsletter_welcome('x','y')"),
+    ).rejects.toThrow(/permission denied/);
     await pg.exec("reset role");
+  });
+  it("bounds welcome retries to the provider idempotency window", async () => {
+    const token = "ab".repeat(32);
+    const id = await request(
+      "welcome-retry@example.com",
+      token,
+      "ac".repeat(32),
+    );
+    await verify(token);
+    const claim = () =>
+      pg.query("select * from claim_newsletter_welcome($1,$2)", [
+        token,
+        "ad".repeat(32),
+      ]);
+    expect((await claim()).rows).toHaveLength(1);
+    await pg.query(
+      "select record_newsletter_delivery($1,'uncertain',null,'network_or_timeout')",
+      [`welcome-${id}`],
+    );
+    expect((await claim()).rows).toHaveLength(1);
+    await pg.query(
+      "update newsletter_deliveries set status='uncertain',first_attempt_at=now()-interval '24 hours' where key=$1",
+      [`welcome-${id}`],
+    );
+    expect((await claim()).rows).toHaveLength(0);
+    const attempt = await pg.query<{ attempt_count: number }>(
+      "select attempt_count from newsletter_deliveries where key=$1",
+      [`welcome-${id}`],
+    );
+    expect(attempt.rows[0].attempt_count).toBe(2);
   });
   it("requires role and atomically audits administrative changes", async () => {
     const id = "11111111-1111-4111-8111-111111111111";
@@ -167,5 +238,16 @@ describe("PostgreSQL newsletter lifecycle", () => {
     await expect(
       pg.query("select admin_delete_record($1,$2,$3)", [id, "subscribers", id]),
     ).rejects.toThrow(/Invalid table/);
+    const suppressed = await request(
+      "suppressed@example.com",
+      "ba".repeat(32),
+      "bc".repeat(32),
+    );
+    await pg.query("select admin_suppress_subscriber($1,$2)", [id, suppressed]);
+    const rejoin = await pg.query<{ id: string | null }>(
+      "select request_resubscription($1,$2,$3,'explicit') as id",
+      ["suppressed@example.com", "bd".repeat(32), "be".repeat(32)],
+    );
+    expect(rejoin.rows[0].id).toBeNull();
   });
 });

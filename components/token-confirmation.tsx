@@ -12,7 +12,9 @@ export function TokenConfirmation({
   useEffect(() => {
     const token =
       new URLSearchParams(window.location.hash.slice(1)).get("token") || "";
-    if (input.current) input.current.value = token;
+    // Development Strict Mode replays effects after the fragment was removed.
+    // Preserve the captured token rather than replacing it with an empty value.
+    if (token && input.current) input.current.value = token;
     window.history.replaceState(null, "", window.location.pathname);
   }, []);
   return (
